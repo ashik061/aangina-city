@@ -1,0 +1,160 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Image from "next/image";
+import { AnimatePresence, motion } from "framer-motion";
+import { Menu, X } from "lucide-react";
+import { useLanguage } from "@/lib/language-context";
+import { siteConfig } from "@/config/site";
+import { Button } from "./ui/Button";
+
+type SectionId = "home" | "why" | "project" | "company" | "contact";
+
+export function Navbar() {
+  const { t, toggleLang } = useLanguage();
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (menuOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [menuOpen]);
+
+  const links: { id: SectionId; label: string }[] = [
+    { id: "home", label: t.nav.home },
+    { id: "why", label: t.nav.why },
+    { id: "project", label: t.nav.project },
+    { id: "company", label: t.nav.company },
+    { id: "contact", label: t.nav.contact },
+  ];
+
+  const solid = scrolled || menuOpen;
+
+  return (
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
+        solid ? "bg-white/95 shadow-sm backdrop-blur-sm" : "bg-transparent"
+      }`}
+    >
+      <nav className="mx-auto flex h-18 max-w-7xl items-center justify-between px-5 py-3 sm:px-8">
+        <a
+          href="#home"
+          className="flex items-center gap-2 rounded-lg bg-white p-1.5 shadow-sm"
+          aria-label={t.footer.logoAlt}
+        >
+          <Image
+            src={siteConfig.logo}
+            alt={t.footer.logoAlt}
+            width={44}
+            height={48}
+            className="h-8 w-auto sm:h-10"
+            priority
+          />
+        </a>
+
+        <div className="hidden items-center gap-8 lg:flex">
+          {links.map((link) => (
+            <a
+              key={link.id}
+              href={`#${link.id}`}
+              className={`text-sm font-semibold transition-colors hover:text-brand-600 ${
+                solid ? "text-ink" : "text-white drop-shadow-sm"
+              }`}
+            >
+              {link.label}
+            </a>
+          ))}
+        </div>
+
+        <div className="hidden items-center gap-4 lg:flex">
+          <button
+            type="button"
+            onClick={toggleLang}
+            aria-label="Toggle language"
+            className={`rounded-lg border px-3 py-1.5 text-sm font-semibold transition-colors ${
+              solid
+                ? "border-brand-900/20 text-brand-900 hover:bg-brand-900/5"
+                : "border-white/40 text-white hover:bg-white/10"
+            }`}
+          >
+            {t.nav.languageToggle}
+          </button>
+          <Button as="a" href="#contact" variant="primary" className="px-5! py-2.5! text-sm!">
+            {t.nav.bookVisit}
+          </Button>
+        </div>
+
+        <div className="flex items-center gap-3 lg:hidden">
+          <button
+            type="button"
+            onClick={toggleLang}
+            aria-label="Toggle language"
+            className={`rounded-lg border px-2.5 py-1 text-xs font-semibold ${
+              solid ? "border-brand-900/20 text-brand-900" : "border-white/40 text-white"
+            }`}
+          >
+            {t.nav.languageToggle}
+          </button>
+          <button
+            type="button"
+            onClick={() => setMenuOpen((v) => !v)}
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            className={`flex h-10 w-10 items-center justify-center rounded-lg ${
+              solid ? "text-ink" : "text-white"
+            }`}
+          >
+            {menuOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
+      </nav>
+
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.25, ease: "easeInOut" }}
+            className="overflow-hidden bg-white shadow-lg lg:hidden"
+          >
+            <div className="flex flex-col gap-1 px-5 pb-6 pt-2">
+              {links.map((link) => (
+                <a
+                  key={link.id}
+                  href={`#${link.id}`}
+                  onClick={() => setMenuOpen(false)}
+                  className="rounded-lg px-3 py-3 text-base font-semibold text-ink hover:bg-cream"
+                >
+                  {link.label}
+                </a>
+              ))}
+              <Button
+                as="a"
+                href="#contact"
+                variant="primary"
+                onClick={() => setMenuOpen(false)}
+                className="mt-3 justify-center"
+              >
+                {t.nav.bookVisit}
+              </Button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
+  );
+}

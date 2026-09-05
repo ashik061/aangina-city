@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand palette — see CLAUDE.md */
+  --color-brand-900: #14532d;
+  --color-brand-800: #1a6634;
+  --color-brand-700: #1e7a3d;
+  --color-brand-600: #2e7d32;
+  --color-lime-500: #7cb342;
+  --color-lime-400: #96c765;
+  --color-cream: #f6f4ee;
+  --color-bg: #ffffff;
+  --color-bg-soft: #fafaf7;
+  --color-ink: #1a1a1a;
+  --color-muted: #5b6b5f;
+  --color-whatsapp: #25d366;
+
+  --font-heading-en: var(--font-poppins), "Poppins", sans-serif;
+  --font-body-en: var(--font-inter), "Inter", sans-serif;
+  --font-heading-bn: var(--font-hind-siliguri), var(--font-anek-bangla), "Hind Siliguri", sans-serif;
+  --font-body-bn: var(--font-hind-siliguri), var(--font-anek-bangla), "Hind Siliguri", sans-serif;
+
+  --shadow-card: 0 8px 30px -8px rgb(20 83 45 / 0.18);
+  --shadow-card-hover: 0 16px 40px -10px rgb(20 83 45 / 0.28);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+}
+
+/* Language-aware font families set on <html data-lang="en|bn"> in layout.tsx */
+:root[data-lang="bn"] {
+  --font-heading: var(--font-heading-bn);
+  --font-body: var(--font-body-bn);
+}
+:root[data-lang="en"],
+:root:not([data-lang]) {
+  --font-heading: var(--font-heading-en);
+  --font-body: var(--font-body-en);
+}
+
+body {
+  font-family: var(--font-body);
+}
+
+h1, h2, h3, h4, .font-heading {
+  font-family: var(--font-heading);
+}
+
+/* Sticky navbar offset for smooth-scroll anchor targets */
+section[id] {
+  scroll-margin-top: 96px;
+}
+
+/* Consistent, visible focus ring across the site */
+:focus-visible {
+  outline: 2px solid var(--color-lime-500);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--color-lime-500);
+  color: var(--color-brand-900);
+}
