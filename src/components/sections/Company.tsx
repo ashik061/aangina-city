@@ -1,40 +1,73 @@
 "use client";
 
-import { BadgeCheck } from "lucide-react";
+import Image from "next/image";
+import { BadgeCheck, Building2, Users, FileCheck2 } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { useLanguage } from "@/lib/language-context";
+import { siteConfig } from "@/config/site";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 
+const icons: Record<string, LucideIcon> = {
+  iso: BadgeCheck,
+  ground: Building2,
+  community: Users,
+  docs: FileCheck2,
+};
+
 export function Company() {
   const { t } = useLanguage();
+  const image = siteConfig.gallery[3] ?? siteConfig.gallery[0];
 
   return (
-    <section id="company" className="bg-brand-900 py-24 sm:py-28">
+    <section id="company" className="scroll-mt-24 bg-bg py-24 sm:py-32">
       <Container>
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-5 lg:gap-16">
-          <Reveal className="lg:col-span-3">
-            <span className="mb-3 inline-block text-xs sm:text-sm font-semibold uppercase tracking-widest text-lime-400">
-              {t.company.eyebrow}
-            </span>
-            <h2 className="font-heading text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl">
-              {t.company.title}
-            </h2>
-            <p className="mt-6 text-base leading-relaxed text-white/85 sm:text-lg">
-              {t.company.body}
-            </p>
+        <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-2 lg:gap-20">
+          <Reveal variantType="slide-left">
+            <div className="relative aspect-4/3 overflow-hidden rounded-3xl shadow-card-hover">
+              <Image
+                src={image.src}
+                alt={t.company.imageAlt}
+                fill
+                sizes="(min-width: 1024px) 45vw, 90vw"
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-brand-900/50 via-transparent to-transparent" />
+              <div className="absolute bottom-5 left-5 inline-flex items-center gap-2 rounded-full bg-white/95 px-4 py-2 text-xs font-semibold text-brand-900 shadow-card sm:text-sm">
+                <BadgeCheck size={16} className="text-brand-700" />
+                {t.company.isoLabel}
+              </div>
+            </div>
           </Reveal>
 
-          <Reveal delay={0.1} className="lg:col-span-2">
-            <div className="flex flex-col gap-4">
-              {t.company.chips.map((chip) => (
-                <div
-                  key={chip}
-                  className="flex items-center gap-3 rounded-xl bg-white/5 p-4 backdrop-blur-sm ring-1 ring-white/10"
-                >
-                  <BadgeCheck size={22} className="shrink-0 text-lime-400" />
-                  <span className="font-semibold text-white">{chip}</span>
-                </div>
-              ))}
+          <Reveal delay={0.1} variantType="slide-right">
+            <span className="mb-3 inline-block text-xs font-semibold uppercase tracking-widest text-brand-600 sm:text-sm">
+              {t.company.eyebrow}
+            </span>
+            <h2 className="heading-accent font-heading text-3xl font-bold leading-tight tracking-tight text-ink sm:text-4xl">
+              {t.company.title}
+            </h2>
+            <p className="mt-6 text-base leading-relaxed text-muted sm:text-lg">
+              {t.company.body}
+            </p>
+
+            <div className="mt-8 divide-y divide-brand-900/10 border-y border-brand-900/10">
+              {t.company.trustPoints.map((point) => {
+                const Icon = icons[point.id] ?? BadgeCheck;
+                return (
+                  <div key={point.id} className="flex items-start gap-4 py-4">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-cream">
+                      <Icon size={20} className="text-brand-700" strokeWidth={2} />
+                    </span>
+                    <div>
+                      <h3 className="font-heading text-base font-bold text-ink">{point.title}</h3>
+                      <p className="mt-0.5 text-sm leading-relaxed text-muted">
+                        {point.description}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </Reveal>
         </div>

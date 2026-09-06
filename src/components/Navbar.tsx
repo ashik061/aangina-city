@@ -1,25 +1,48 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { useLanguage } from "@/lib/language-context";
-import { siteConfig } from "@/config/site";
 import { Button } from "./ui/Button";
+import { ScrollProgress } from "./ui/ScrollProgress";
+import { Logo } from "./ui/Logo";
 
 type SectionId = "home" | "why" | "project" | "company" | "contact";
+const SECTION_IDS: SectionId[] = ["home", "why", "project", "company", "contact"];
 
 export function Navbar() {
   const { t, toggleLang } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [active, setActive] = useState<SectionId>("home");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Highlight the nav link for whichever section is currently in view.
+  useEffect(() => {
+    const sections = SECTION_IDS.map((id) => document.getElementById(id)).filter(
+      (el): el is HTMLElement => Boolean(el)
+    );
+    if (sections.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible) setActive(visible.target.id as SectionId);
+      },
+      { rootMargin: "-45% 0px -45% 0px", threshold: [0, 0.25, 0.5, 0.75, 1] }
+    );
+
+    sections.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -45,24 +68,18 @@ export function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         solid ? "bg-white/95 shadow-sm backdrop-blur-sm" : "bg-transparent"
       }`}
     >
-      <nav className="mx-auto flex h-18 max-w-7xl items-center justify-between px-5 py-3 sm:px-8">
-        <a
-          href="#home"
-          className="flex items-center gap-2 rounded-lg bg-white p-1.5 shadow-sm"
-          aria-label={t.footer.logoAlt}
-        >
-          <Image
-            src={siteConfig.logo}
-            alt={t.footer.logoAlt}
-            width={44}
-            height={48}
-            className="h-8 w-auto sm:h-10"
-            priority
-          />
+      <ScrollProgress />
+      <nav
+        className={`mx-auto flex max-w-7xl items-center justify-between px-5 transition-[height,padding] duration-300 sm:px-8 ${
+          solid ? "h-16" : "h-20"
+        }`}
+      >
+        <a href="#home" aria-label={t.footer.logoAlt} className="flex items-center">
+          <Logo alt={t.footer.logoAlt} className="h-9 transition-all duration-300 sm:h-10" />
         </a>
 
         <div className="hidden items-center gap-8 lg:flex">
@@ -70,11 +87,20 @@ export function Navbar() {
             <a
               key={link.id}
               href={`#${link.id}`}
-              className={`text-sm font-semibold transition-colors hover:text-brand-600 ${
+              className={`relative text-sm font-semibold transition-colors hover:text-brand-600 ${
                 solid ? "text-ink" : "text-white drop-shadow-sm"
               }`}
             >
               {link.label}
+              {active === link.id && (
+                <motion.span
+                  layoutId="nav-active"
+                  className={`absolute -bottom-1.5 left-0 right-0 h-0.5 rounded-full ${
+                    solid ? "bg-brand-600" : "bg-lime-400"
+                  }`}
+                  transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                />
+              )}
             </a>
           ))}
         </div>
@@ -137,7 +163,9 @@ export function Navbar() {
                   key={link.id}
                   href={`#${link.id}`}
                   onClick={() => setMenuOpen(false)}
-                  className="rounded-lg px-3 py-3 text-base font-semibold text-ink hover:bg-cream"
+                  className={`rounded-lg px-3 py-3 text-base font-semibold hover:bg-cream ${
+                    active === link.id ? "text-brand-700" : "text-ink"
+                  }`}
                 >
                   {link.label}
                 </a>

@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
 import {
   MapPin,
@@ -16,18 +15,18 @@ import {
   MoonStar,
   Waves,
   ShieldCheck,
-  Play,
   CheckCircle2,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import { motion } from "framer-motion";
 import { useLanguage } from "@/lib/language-context";
 import { siteConfig } from "@/config/site";
 import { requestMasterPlanOnWhatsApp } from "@/lib/booking";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { IconTile } from "@/components/ui/IconTile";
 import { Reveal } from "@/components/ui/Reveal";
 import { Button } from "@/components/ui/Button";
+import { Timeline } from "@/components/ui/Timeline";
 
 const amenityIcons: Record<string, LucideIcon> = {
   graveyard: Landmark,
@@ -50,21 +49,20 @@ function LocationConnectivity() {
 
   return (
     <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-14">
-      <Reveal>
+      <Reveal variantType="slide-left">
         <h3 className="font-heading text-2xl font-bold text-ink sm:text-3xl">{location.title}</h3>
-        <ul className="mt-6 space-y-4">
-          {location.items.map((item) => (
-            <li key={item} className="flex items-start gap-3">
-              <MapPin size={20} className="mt-0.5 shrink-0 text-brand-600" />
-              <span className="text-base leading-relaxed text-muted">{item}</span>
-            </li>
-          ))}
-        </ul>
+        <p className="mt-2 text-base text-muted">{location.intro}</p>
+        <div className="mt-8">
+          <Timeline items={[...location.items]} />
+        </div>
       </Reveal>
-      <Reveal delay={0.1}>
-        <div className="flex h-full min-h-[280px] items-center justify-center rounded-2xl border-2 border-dashed border-brand-900/15 bg-cream text-center">
-          <div className="p-8">
-            <MapPin size={32} className="mx-auto mb-3 text-brand-600" />
+      <Reveal delay={0.1} variantType="slide-right">
+        <div className="relative flex h-full min-h-[300px] items-center justify-center overflow-hidden rounded-3xl border border-brand-900/10 bg-cream text-center">
+          <div className="bg-leaf-pattern absolute inset-0 opacity-[0.08]" aria-hidden="true" />
+          <div className="relative p-8">
+            <span className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-white shadow-card">
+              <MapPin size={26} className="text-brand-600" />
+            </span>
             <p className="text-sm font-medium text-muted">{location.mapNote}</p>
           </div>
         </div>
@@ -79,16 +77,28 @@ function Amenities() {
 
   return (
     <div>
-      <Reveal>
-        <h3 className="font-heading text-center text-2xl font-bold text-ink sm:text-3xl">
+      <Reveal className="text-center">
+        <h3 className="font-heading text-2xl font-bold text-ink sm:text-3xl">
           {amenities.title}
         </h3>
+        <p className="mx-auto mt-2 max-w-xl text-base text-muted">{amenities.intro}</p>
       </Reveal>
-      <div className="mt-10 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4">
+      <div className="amenity-grid mt-12">
         {amenities.items.map((item, i) => (
           <Reveal key={item.id} delay={(i % 4) * 0.06}>
-            <div className="flex h-full flex-col items-center gap-3 rounded-2xl bg-cream p-5 text-center shadow-card transition-shadow hover:shadow-card-hover">
-              <IconTile icon={amenityIcons[item.id] ?? ShieldCheck} size="sm" />
+            <div className="group flex h-full flex-col items-center gap-3 rounded-2xl bg-cream p-5 text-center shadow-card transition-all duration-300 hover:-translate-y-1.5 hover:shadow-card-hover">
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white transition-colors duration-300 group-hover:bg-gradient-to-br group-hover:from-lime-400 group-hover:to-brand-700">
+                {(() => {
+                  const Icon = amenityIcons[item.id] ?? ShieldCheck;
+                  return (
+                    <Icon
+                      size={22}
+                      strokeWidth={2}
+                      className="text-brand-700 transition-colors duration-300 group-hover:text-white"
+                    />
+                  );
+                })()}
+              </div>
               <span className="text-sm font-semibold text-ink">{item.label}</span>
             </div>
           </Reveal>
@@ -101,26 +111,46 @@ function Amenities() {
 function MasterPlan() {
   const { t } = useLanguage();
   const { masterPlan } = t.project;
+  const hasImage = Boolean(siteConfig.masterPlanImage);
 
   return (
     <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-14">
-      <Reveal>
-        <div className="flex aspect-4/3 items-center justify-center rounded-2xl border-2 border-dashed border-brand-900/15 bg-gradient-to-br from-cream to-white text-center">
-          <div className="p-8">
-            <Trees size={32} className="mx-auto mb-3 text-brand-600" />
-            <p className="text-sm font-medium text-muted">{masterPlan.placeholder}</p>
-          </div>
+      <Reveal variantType="slide-left">
+        <div className="group relative aspect-4/3 overflow-hidden rounded-3xl border border-brand-900/10 bg-gradient-to-br from-cream to-white shadow-card">
+          {hasImage ? (
+            <Image
+              src={siteConfig.masterPlanImage}
+              alt={masterPlan.imageAlt}
+              fill
+              sizes="(min-width: 1024px) 45vw, 90vw"
+              className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+            />
+          ) : (
+            <div className="flex h-full items-center justify-center text-center">
+              <div className="p-8">
+                <Trees size={32} className="mx-auto mb-3 text-brand-600" />
+                <p className="text-sm font-medium text-muted">{masterPlan.placeholder}</p>
+              </div>
+            </div>
+          )}
         </div>
       </Reveal>
-      <Reveal delay={0.1}>
+      <Reveal delay={0.1} variantType="slide-right">
         <h3 className="font-heading text-2xl font-bold text-ink sm:text-3xl">{masterPlan.title}</h3>
         <p className="mt-4 text-base leading-relaxed text-muted">{masterPlan.body}</p>
         <ul className="mt-6 space-y-3">
-          {masterPlan.points.map((point) => (
-            <li key={point} className="flex items-start gap-3">
+          {masterPlan.points.map((point, i) => (
+            <motion.li
+              key={point}
+              initial={{ opacity: 0, x: -12 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.4, delay: i * 0.12 }}
+              className="flex items-start gap-3"
+            >
               <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-brand-600" />
               <span className="text-base text-ink">{point}</span>
-            </li>
+            </motion.li>
           ))}
         </ul>
         <Button
@@ -133,45 +163,6 @@ function MasterPlan() {
         </Button>
       </Reveal>
     </div>
-  );
-}
-
-function VirtualTour() {
-  const { t } = useLanguage();
-  const { virtualTour } = t.project;
-  const [playing, setPlaying] = useState(false);
-
-  return (
-    <Reveal>
-      <h3 className="font-heading text-center text-2xl font-bold text-ink sm:text-3xl">
-        {virtualTour.title}
-      </h3>
-      <p className="mx-auto mt-3 max-w-xl text-center text-base text-muted">{virtualTour.body}</p>
-
-      <div className="relative mx-auto mt-8 aspect-video max-w-4xl overflow-hidden rounded-2xl bg-brand-900 shadow-card-hover">
-        {playing ? (
-          <video
-            className="h-full w-full object-cover"
-            controls
-            autoPlay
-            playsInline
-          >
-            <source src={siteConfig.tour.video} type="video/mp4" />
-          </video>
-        ) : (
-          <button
-            type="button"
-            onClick={() => setPlaying(true)}
-            aria-label={virtualTour.playLabel}
-            className="group flex h-full w-full items-center justify-center bg-gradient-to-br from-brand-900 to-brand-700"
-          >
-            <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white/90 shadow-lg transition-transform duration-300 group-hover:scale-110 sm:h-20 sm:w-20">
-              <Play size={28} className="ml-1 text-brand-900" fill="currentColor" />
-            </span>
-          </button>
-        )}
-      </div>
-    </Reveal>
   );
 }
 
@@ -207,7 +198,7 @@ export function ProjectDetails() {
   const { t } = useLanguage();
 
   return (
-    <section id="project" className="bg-bg py-24 sm:py-28">
+    <section id="project" className="scroll-mt-24 bg-bg py-24 sm:py-32">
       <Container>
         <SectionHeading eyebrow={t.project.eyebrow} title={t.project.title} />
 
@@ -215,7 +206,6 @@ export function ProjectDetails() {
           <LocationConnectivity />
           <Amenities />
           <MasterPlan />
-          <VirtualTour />
           <Gallery />
         </div>
       </Container>

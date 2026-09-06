@@ -6,7 +6,12 @@ export const siteConfig = {
   name: "Aangina City Purbachal",
   defaultLang: "bn" as const,
 
-  logo: "/assets/logo.jpg",
+  // Square mark, used as a fallback logo and for the favicon/apple-touch-icon.
+  logo: "/assets/icon-square.png",
+  // Horizontal, transparent logo for the navbar/footer (over imagery and on
+  // deep green). Falls back to the square logo above if this ever goes missing.
+  logoHorizontal: "/assets/logo.png",
+  logoHorizontalExists: true,
   // No standalone ISO badge artwork yet — Company section renders a
   // text/icon badge instead of an image until one is supplied.
   isoBadge: "",
