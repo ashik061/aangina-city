@@ -1,6 +1,10 @@
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
 
-type Variant = "primary" | "secondary" | "whatsapp" | "ghost";
+// One button system, used everywhere: Primary for the main conversion
+// action, Secondary for every quick-action/alternate action (Call,
+// WhatsApp, Get the Master Plan). Secondary's hover is a soft green tint
+// with the text staying dark green, so it is never white-on-white.
+type Variant = "primary" | "secondary";
 
 const base =
   "inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm sm:text-base font-semibold transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-60 disabled:cursor-not-allowed";
@@ -9,10 +13,7 @@ const variants: Record<Variant, string> = {
   primary:
     "bg-brand-900 text-white shadow-card hover:bg-brand-800 hover:shadow-card-hover hover:-translate-y-0.5 active:translate-y-0",
   secondary:
-    "border-2 border-brand-900 text-brand-900 bg-transparent hover:bg-brand-900 hover:text-white hover:-translate-y-0.5 active:translate-y-0",
-  whatsapp:
-    "bg-whatsapp text-white shadow-card hover:brightness-95 hover:-translate-y-0.5 active:translate-y-0",
-  ghost: "text-brand-900 hover:bg-brand-900/5",
+    "border-2 border-brand-900 text-brand-900 bg-transparent hover:bg-brand-900/8 hover:border-brand-800 hover:-translate-y-0.5 active:translate-y-0",
 };
 
 type CommonProps = {

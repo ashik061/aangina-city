@@ -2,19 +2,30 @@ import Image from "next/image";
 import { siteConfig } from "@/config/site";
 
 /**
- * The horizontal logo is dark green artwork on a transparent background, so
- * it needs a light backing plate wherever it sits over dark green or imagery
- * (navbar, footer). Falls back to the square mark if the horizontal file is
- * ever removed.
+ * Horizontal logo. Use tone="dark" (the real dark-on-transparent artwork)
+ * over light backgrounds (navbar), and tone="light" (the real
+ * white-on-transparent variant) over deep green (footer). No backing plate
+ * needed since both are real, purpose-made client assets.
  */
-export function Logo({ alt, className = "" }: { alt: string; className?: string }) {
-  const src = siteConfig.logoHorizontalExists ? siteConfig.logoHorizontal : siteConfig.logo;
+export function Logo({
+  alt,
+  tone = "dark",
+  className = "",
+}: {
+  alt: string;
+  tone?: "dark" | "light";
+  className?: string;
+}) {
+  const src = tone === "light" ? siteConfig.logoHorizontalWhite : siteConfig.logoHorizontal;
 
   return (
-    <span
-      className={`inline-flex items-center rounded-lg bg-white/95 px-3 py-1.5 shadow-sm ${className}`}
-    >
-      <Image src={src} alt={alt} width={160} height={42} className="h-full w-auto" priority />
-    </span>
+    <Image
+      src={src}
+      alt={alt}
+      width={200}
+      height={52}
+      className={`w-auto ${className}`}
+      priority={tone === "dark"}
+    />
   );
 }

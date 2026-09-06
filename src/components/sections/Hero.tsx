@@ -1,120 +1,112 @@
 "use client";
 
-import { ChevronDown, CheckCircle2, BadgeCheck, MapPinned } from "lucide-react";
+import { useRef, useState } from "react";
+import { ChevronDown, CheckCircle2, Volume2, VolumeX } from "lucide-react";
 import { motion } from "framer-motion";
 import { useLanguage } from "@/lib/language-context";
 import { siteConfig } from "@/config/site";
 import { requestMasterPlanOnWhatsApp } from "@/lib/booking";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { PhoneMockup } from "@/components/ui/PhoneMockup";
-import { GlassChip } from "@/components/ui/GlassChip";
 
 export function Hero() {
   const { t } = useLanguage();
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [muted, setMuted] = useState(true);
+
+  // A callback ref (not a JSX `muted` prop) sets the initial muted state once
+  // when the element mounts, which is required for autoplay to be allowed.
+  // Using a JSX prop instead would have React re-force it back to true on
+  // every re-render, undoing the imperative toggle below.
+  function attachVideoRef(el: HTMLVideoElement | null) {
+    videoRef.current = el;
+    if (el) el.muted = true;
+  }
+
+  function toggleSound() {
+    const video = videoRef.current;
+    if (!video) return;
+    video.muted = !video.muted;
+    setMuted(video.muted);
+  }
 
   return (
-    <section
-      id="home"
-      className="relative flex min-h-[90vh] items-center overflow-hidden bg-gradient-to-br from-brand-900 via-brand-800 to-brand-700 pt-28 pb-16 sm:pt-32"
-    >
-      {/* Ambient texture: soft lime glow + subtle leaf pattern, kept behind content */}
-      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        <div className="absolute -left-24 top-0 h-96 w-96 rounded-full bg-lime-500/20 blur-3xl" />
-        <div className="absolute -right-24 bottom-0 h-96 w-96 rounded-full bg-brand-600/30 blur-3xl" />
-        <div className="bg-leaf-pattern absolute inset-0 opacity-[0.06]" />
-      </div>
+    <section id="home" className="relative bg-bg pt-28 pb-20 sm:pt-32 sm:pb-24">
+      <Container>
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, ease: "easeOut" }}
+          className="mx-auto max-w-3xl text-center"
+        >
+          <span className="mb-5 inline-block rounded-full border border-brand-900/15 bg-cream px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-brand-700 sm:text-sm">
+            {t.hero.eyebrow}
+          </span>
 
-      <Container className="relative z-10">
-        <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-2 lg:gap-10">
-          <motion.div
-            initial={{ opacity: 0, y: 28 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: "easeOut" }}
-            className="max-w-xl"
-          >
-            <span className="mb-5 inline-block rounded-full border border-lime-400/40 bg-white/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-lime-400 backdrop-blur-sm sm:text-sm">
-              {t.hero.eyebrow}
-            </span>
+          <h1 className="font-heading text-4xl font-bold leading-[1.15] tracking-tight text-ink sm:text-5xl lg:text-6xl">
+            {t.hero.h1}
+          </h1>
 
-            <h1 className="font-heading text-4xl font-bold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-[3.4rem]">
-              {t.hero.h1}
-            </h1>
+          <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+            {t.hero.subheadline}
+          </p>
 
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">
-              {t.hero.subheadline}
-            </p>
-
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <Button as="a" href="#contact" variant="primary">
-                {t.hero.ctaPrimary}
-              </Button>
-              <Button
-                as="button"
-                variant="secondary"
-                onClick={requestMasterPlanOnWhatsApp}
-                className="border-white/70 text-white hover:bg-white hover:text-brand-900"
-              >
-                {t.hero.ctaSecondary}
-              </Button>
-            </div>
-
-            <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-3">
-              {t.hero.trustChips.map((chip) => (
-                <li
-                  key={chip}
-                  className="flex items-center gap-2 text-sm font-medium text-white/90"
-                >
-                  <CheckCircle2 size={16} className="shrink-0 text-lime-400" />
-                  {chip}
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-
-          <div className="relative flex justify-center lg:justify-end">
-            <PhoneMockup>
-              {siteConfig.hero.video && (
-                <video
-                  className="h-full w-full object-cover"
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  poster={siteConfig.hero.poster || undefined}
-                  aria-label={t.hero.videoAlt}
-                >
-                  <source src={siteConfig.hero.video} type="video/mp4" />
-                </video>
-              )}
-            </PhoneMockup>
-
-            {t.hero.floatingChips[0] && (
-              <GlassChip
-                icon={BadgeCheck}
-                className="absolute -left-2 top-10 sm:left-0"
-                floatDelay={0}
-              >
-                {t.hero.floatingChips[0]}
-              </GlassChip>
-            )}
-            {t.hero.floatingChips[1] && (
-              <GlassChip
-                icon={MapPinned}
-                className="absolute -right-2 bottom-16 sm:right-0"
-                floatDelay={1.2}
-              >
-                {t.hero.floatingChips[1]}
-              </GlassChip>
-            )}
+          <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <Button as="a" href="#contact" variant="primary">
+              {t.hero.ctaPrimary}
+            </Button>
+            <Button as="button" variant="secondary" onClick={requestMasterPlanOnWhatsApp}>
+              {t.hero.ctaSecondary}
+            </Button>
           </div>
-        </div>
+
+          <ul className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
+            {t.hero.trustChips.map((chip) => (
+              <li key={chip} className="flex items-center gap-2 text-sm font-medium text-muted">
+                <CheckCircle2 size={16} className="shrink-0 text-brand-600" />
+                {chip}
+              </li>
+            ))}
+          </ul>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 32 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, ease: "easeOut", delay: 0.15 }}
+          className="relative mx-auto mt-14 max-w-4xl"
+        >
+          <div className="relative aspect-video overflow-hidden rounded-3xl shadow-card-hover ring-1 ring-brand-900/10">
+            {siteConfig.hero.video && (
+              <video
+                ref={attachVideoRef}
+                className="h-full w-full object-cover"
+                autoPlay
+                loop
+                playsInline
+                poster={siteConfig.hero.poster || undefined}
+                aria-label={t.hero.videoAlt}
+              >
+                <source src={siteConfig.hero.video} type="video/mp4" />
+              </video>
+            )}
+
+            <button
+              type="button"
+              onClick={toggleSound}
+              aria-label={muted ? t.hero.unmuteLabel : t.hero.muteLabel}
+              className="absolute bottom-4 right-4 flex h-11 w-11 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-sm transition-colors hover:bg-black/70"
+            >
+              {muted ? <VolumeX size={19} /> : <Volume2 size={19} />}
+            </button>
+          </div>
+        </motion.div>
       </Container>
 
       <a
         href="#why"
         aria-label={t.hero.scrollCue}
-        className="absolute bottom-5 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-1 text-white/70 transition-colors hover:text-white sm:flex"
+        className="mx-auto mt-14 hidden max-w-max -translate-y-2 flex-col items-center gap-1 text-muted transition-colors hover:text-brand-700 sm:flex"
       >
         <span className="text-[11px] font-medium uppercase tracking-widest">
           {t.hero.scrollCue}
