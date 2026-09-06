@@ -86,11 +86,11 @@ const jsonLd = {
       email: siteConfig.email,
       address: {
         "@type": "PostalAddress",
-        streetAddress: siteConfig.addresses.marketing,
+        streetAddress: siteConfig.addresses.corporate,
         addressLocality: "Dhaka",
         addressCountry: "BD",
       },
-      sameAs: [siteConfig.social.facebook],
+      sameAs: [siteConfig.social.facebook, siteConfig.social.instagram],
     },
     {
       "@type": "Place",

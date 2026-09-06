@@ -1,6 +1,6 @@
 // Single source of truth for assets, links and contact details.
-// Swap paths/values here when real photography (hero poster, master plan,
-// gallery, OG image) is generated — see Aangina_City_Image_Prompts.md.
+// Swap paths/values here when real photography is supplied by the client,
+// see public/assets/README.md for the full list of swappable filenames.
 
 export const siteConfig = {
   name: "Aangina City Purbachal",
@@ -8,30 +8,25 @@ export const siteConfig = {
 
   // Square mark, used as a fallback logo and for the favicon/apple-touch-icon.
   logo: "/assets/icon-square.png",
-  // Horizontal, transparent logo for the navbar/footer (over imagery and on
-  // deep green). Falls back to the square logo above if this ever goes missing.
-  logoHorizontal: "/assets/logo.png",
-  logoHorizontalExists: true,
-  // No standalone ISO badge artwork yet — Company section renders a
-  // text/icon badge instead of an image until one is supplied.
-  isoBadge: "",
+  // Horizontal transparent logos, real client artwork. Dark-on-transparent
+  // for light backgrounds (navbar), white-on-transparent for dark ones
+  // (footer). See Logo.tsx.
+  logoHorizontal: "/assets/logo-horizontal.png",
+  logoHorizontalWhite: "/assets/logo-horizontal-white.png",
+  isoBadge: "/assets/iso-9001.png",
   ogImage: "/assets/og-image.jpg",
 
   hero: {
-    // No static poster image — the reel is a fully animated promo video
-    // (its own on-screen graphics), so it plays inside a bounded showcase
-    // card over a brand gradient rather than as a full-bleed background.
-    poster: "",
+    poster: "/assets/hero-poster.jpg",
     video: "/assets/hero-reel.mp4",
   },
   tour: {
-    poster: "",
+    poster: "/assets/tour-poster.jpg",
     video: "/assets/tour.mp4",
   },
 
-  // No real aerial master-plan artwork yet — component renders a styled
-  // placeholder card until this is set.
-  masterPlanImage: "",
+  masterPlanImage: "/assets/master-plan.jpg",
+  companyImage: "/assets/company.jpg",
 
   gallery: [
     {
@@ -57,13 +52,19 @@ export const siteConfig = {
   email: "info@aanginacity.com",
   website: "https://www.aanginacity.com",
   social: {
-    facebook: "https://www.facebook.com/aanginacity",
+    facebook: "https://www.facebook.com/p/AAngina-City-Purbachal-61579401410735/",
+    instagram: "https://www.instagram.com/aanginacity/",
   },
   mapEmbedUrl: "",
 
   addresses: {
-    marketing: "Nikunja 01, Dhaka",
+    corporate: "House 24, Road 9/B, Nikunja 1, Dhaka 1229",
     site: "Aangina City Purbachal, Purbachal, Dhaka",
+  },
+
+  credit: {
+    label: "Powered by BrandDebug",
+    url: "https://branddebug.com/",
   },
 } as const;
 
