@@ -39,7 +39,6 @@ export function VirtualTour() {
               loop
               playsInline
               controls
-              poster={siteConfig.tour.poster || undefined}
               aria-label={virtualTour.videoAlt}
             >
               <source src={siteConfig.tour.video} type="video/mp4" />

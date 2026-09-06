@@ -25,8 +25,8 @@ export function Hero() {
       />
       {/* Scrim: the deep-green effect sits on the right this time, and a
           soft top fade keeps the transparent navbar readable over the sky. */}
-      <div className="absolute inset-0 bg-gradient-to-r from-brand-900/40 to-brand-900/85" />
-      <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-black/25" />
+      <div className="absolute inset-0 bg-gradient-to-r from-brand-900/28 to-brand-900/70" />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/20" />
 
       <Container className="relative z-10 py-28 text-center sm:py-32">
         <motion.div

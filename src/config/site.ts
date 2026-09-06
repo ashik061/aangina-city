@@ -13,7 +13,6 @@ export const siteConfig = {
   // (footer). See Logo.tsx.
   logoHorizontal: "/assets/logo-horizontal.png",
   logoHorizontalWhite: "/assets/logo-horizontal-white.png",
-  isoBadge: "/assets/iso-9001.png",
   ogImage: "/assets/og-image.jpg",
 
   hero: {
@@ -26,9 +25,10 @@ export const siteConfig = {
     video: "/assets/hero-reel.mp4",
   },
   tour: {
-    poster: "/assets/tour-poster.jpg",
     video: "/assets/tour.mp4",
   },
+  // Real photo behind the floating booking form (Booking / Final CTA).
+  ctaBg: "/assets/cta-bg.jpg",
 
   masterPlanImage: "/assets/master-plan.jpg",
   // Two stacked photos in the Company section (site/team photography).
@@ -36,20 +36,20 @@ export const siteConfig = {
 
   gallery: [
     {
-      src: "/assets/gallery/gallery-lifestyle.jpg",
-      alt: "Family looking over a premium residential plot at Aangina City Purbachal",
+      src: "/assets/gallery/gallery-1.jpg",
+      alt: "Road and plots at Aangina City Purbachal",
     },
     {
-      src: "/assets/gallery/gallery-amenities.jpg",
-      alt: "Aangina City Purbachal planned amenities overview",
+      src: "/assets/gallery/gallery-2.jpg",
+      alt: "Aangina City Purbachal team at an exhibition event",
     },
     {
-      src: "/assets/gallery/gallery-location.jpg",
-      alt: "Aangina City Purbachal location highlights",
+      src: "/assets/gallery/gallery-3.jpg",
+      alt: "Aangina City Purbachal team in a quality management meeting",
     },
     {
-      src: "/assets/gallery/gallery-brand-cover.jpg",
-      alt: "Aangina City Purbachal beside the 180-ft 6-lane highway",
+      src: "/assets/gallery/gallery-4.jpg",
+      alt: "Aangina City Purbachal booking handover",
     },
   ],
 
@@ -61,7 +61,10 @@ export const siteConfig = {
     facebook: "https://www.facebook.com/p/AAngina-City-Purbachal-61579401410735/",
     instagram: "https://www.instagram.com/aanginacity/",
   },
-  mapEmbedUrl: "",
+  // Real location map graphic; clicking it opens the actual Google Maps
+  // pin in a new tab.
+  mapImage: "/assets/location-map.jpg",
+  mapUrl: "https://maps.app.goo.gl/Fa6VqUmq8CKoqX379",
 
   addresses: {
     corporate: "House 24, Road 9/B, Nikunja 1, Dhaka 1229",

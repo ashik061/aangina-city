@@ -27,8 +27,7 @@ A premium, conversion-focused **single-page landing site** for **Aangina City Pu
 - Fonts: Poppins (EN headings), Inter (EN body), Hind Siliguri / Anek Bangla (Bangla). Spacious, premium. No shadcn-purple, no generic gradients, no emoji icons.
 
 ## Assets
-- Real client assets: `public/assets/logo-horizontal.png` (dark, navbar) + `logo-horizontal-white.png` (white, footer) + `icon-square.png`/`apple-touch-icon.png` (favicon), `hero-bg.jpg` (hero section background photo, the site's own highway), `hero-reel.mp4` (a vertical 9:16 reel, plays in "Why Purbachal, Why Now"), `tour.mp4` (Virtual Tour), `og-image.jpg`, and the four real photos in `public/assets/gallery/`.
-- Placeholder assets (swap in real photography later, same filename): `master-plan.jpg`, `company.jpg`, `tour-poster.jpg`, `iso-9001.png`. See `public/assets/README.md` for the full list, where each is used, and recommended dimensions.
+- All assets are now real, final client content, no placeholders remain: `public/assets/logo-horizontal.png` (dark, navbar) + `logo-horizontal-white.png` (white, footer) + `icon-square.png`/`apple-touch-icon.png` (favicon), `hero-bg.jpg` (hero background, the site's own highway), `hero-reel.mp4` (vertical 9:16 reel, plays in "Why Purbachal, Why Now"), `tour.mp4` (Virtual Tour), `cta-bg.jpg` (Booking section background), `master-plan.jpg`, `company.jpg`/`company-2.jpg`, `location-map.jpg` (links out to `siteConfig.mapUrl`, a Google Maps share link, opened in a new tab, not an embed), `og-image.jpg`, and four real photos in `public/assets/gallery/`. See `public/assets/README.md` for the full list and where each is used.
 - Video frames must always match the source video's real aspect ratio (check with `ffprobe`), never a default 16:9 box — cropping/letterboxing a mismatched video is a bug, not a style choice.
 - Config-driven, one-line swap: everything above is referenced only through `src/config/site.ts`, never hard-coded in a component.
 

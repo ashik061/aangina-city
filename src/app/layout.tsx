@@ -59,7 +59,7 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     title: defaultMeta.title,
     description: defaultMeta.description,
-    images: [{ url: siteConfig.ogImage, width: 1600, height: 628, alt: siteConfig.name }],
+    images: [{ url: siteConfig.ogImage, width: 1254, height: 1254, alt: siteConfig.name }],
   },
   twitter: {
     card: "summary_large_image",

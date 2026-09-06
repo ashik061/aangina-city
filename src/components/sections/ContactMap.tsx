@@ -1,6 +1,7 @@
 "use client";
 
-import { Phone, Mail, Globe, Clock, MapPin } from "lucide-react";
+import Image from "next/image";
+import { Phone, Mail, Globe, Clock, MapPin, ExternalLink } from "lucide-react";
 import { useLanguage } from "@/lib/language-context";
 import { siteConfig } from "@/config/site";
 import { FacebookIcon } from "@/components/ui/FacebookIcon";
@@ -103,14 +104,26 @@ export function ContactMap() {
           </div>
 
           <Reveal delay={0.1} variantType="slide-right" className="lg:col-span-2">
-            <div className="relative flex h-full min-h-[280px] items-center justify-center overflow-hidden rounded-3xl border border-brand-900/10 bg-cream text-center">
-              <div className="p-8">
-                <span className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-white shadow-card">
-                  <MapPin size={26} className="text-brand-600" />
-                </span>
-                <p className="text-sm font-medium text-muted">{c.mapPlaceholder}</p>
-              </div>
-            </div>
+            <a
+              href={siteConfig.mapUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={c.viewMapLabel}
+              className="group relative flex h-full min-h-[280px] items-center justify-center overflow-hidden rounded-3xl shadow-card transition-shadow hover:shadow-card-hover"
+            >
+              <Image
+                src={siteConfig.mapImage}
+                alt={c.viewMapLabel}
+                fill
+                sizes="(min-width: 1024px) 36vw, 90vw"
+                className="object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-brand-900/0 transition-colors duration-300 group-hover:bg-brand-900/30" />
+              <span className="relative flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-brand-900 opacity-0 shadow-card transition-opacity duration-300 group-hover:opacity-100">
+                <ExternalLink size={16} />
+                {c.viewMapLabel}
+              </span>
+            </a>
           </Reveal>
         </div>
       </Container>

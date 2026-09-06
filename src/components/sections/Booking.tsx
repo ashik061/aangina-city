@@ -14,7 +14,6 @@ import { Button } from "@/components/ui/Button";
 export function Booking() {
   const { t } = useLanguage();
   const { form } = t.booking;
-  const image = siteConfig.gallery[1] ?? siteConfig.gallery[0];
 
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -43,11 +42,11 @@ export function Booking() {
       {/* Green image band behind the floating form card */}
       <div className="relative h-56 overflow-hidden bg-brand-900 sm:h-72">
         <Image
-          src={image.src}
+          src={siteConfig.ctaBg}
           alt=""
           fill
           sizes="100vw"
-          className="object-cover opacity-40"
+          className="object-cover opacity-50"
           aria-hidden="true"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-brand-900/70 via-brand-900/85 to-brand-900" />
