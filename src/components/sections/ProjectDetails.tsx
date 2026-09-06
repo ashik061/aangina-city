@@ -60,7 +60,11 @@ function LocationConnectivity() {
           </div>
         </Reveal>
         <Reveal delay={0.1} variantType="slide-right">
-          <div className="relative aspect-1429/1101 overflow-hidden rounded-3xl shadow-card-hover">
+          {/* The map graphic itself has a green rectangular border baked in;
+              a matching green CSS border on this rounded card lets the two
+              borders read as one continuous frame instead of the image's
+              sharp corners clashing with the card's rounded ones. */}
+          <div className="relative aspect-1429/1101 overflow-hidden rounded-3xl border-4 border-brand-900 shadow-card-hover">
             <Image
               src={siteConfig.mapImage}
               alt={location.title}

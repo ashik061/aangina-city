@@ -62,16 +62,16 @@ export const siteConfig = {
     instagram: "https://www.instagram.com/aanginacity/",
   },
   // Real location map graphic (shown in the Project section) and the
-  // actual Google Maps location (coordinates from the client's map:
-  // 23.88534935, 90.61163384), embedded live in Contact and linked out
-  // to the real Google Maps app from both places.
+  // actual Google Maps pin for "AAngina City Purbachal" (resolved from the
+  // client's share link: 23.888887, 90.6119372), embedded live in Contact
+  // and linked out to the real Google Maps app from both places.
   mapImage: "/assets/location-map.jpg",
-  mapUrl: "https://maps.app.goo.gl/Fa6VqUmq8CKoqX379",
-  mapEmbedUrl: "https://www.google.com/maps?q=23.88534935,90.61163384&z=14&output=embed",
+  mapUrl: "https://maps.app.goo.gl/y3LRBW2Rfytg6Y327",
+  mapEmbedUrl: "https://www.google.com/maps?q=23.888887,90.6119372&z=15&output=embed",
 
   addresses: {
     corporate: "House 24, Road 9/B, Nikunja 1, Dhaka 1229",
-    site: "Aangina City Purbachal, Purbachal, Dhaka",
+    site: "180 Ft Sahid Bulu Master Road, Purbachal, Dhaka 1460",
   },
 
   credit: {

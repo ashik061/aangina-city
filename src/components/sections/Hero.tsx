@@ -23,10 +23,12 @@ export function Hero() {
         className="object-cover"
         aria-hidden="true"
       />
-      {/* Scrim: the deep-green effect sits on the right this time, and a
-          soft top fade keeps the transparent navbar readable over the sky. */}
-      <div className="absolute inset-0 bg-gradient-to-r from-brand-900/28 to-brand-900/70" />
-      <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/20" />
+      {/* Scrim: a clear deep-green effect, stronger on the right, plus a
+          matching green (not neutral black) top-to-bottom fade so the
+          transparent navbar and the centered text both read clearly
+          against the sky without a washed-out or off-brand look. */}
+      <div className="absolute inset-0 bg-gradient-to-r from-brand-900/55 to-brand-900/90" />
+      <div className="absolute inset-0 bg-gradient-to-b from-brand-900/45 via-transparent to-brand-900/35" />
 
       <Container className="relative z-10 py-28 text-center sm:py-32">
         <motion.div
@@ -50,7 +52,10 @@ export function Hero() {
             {t.hero.h1}
           </h1>
 
-          <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">
+          <p
+            className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-white sm:text-lg"
+            style={{ textShadow: "0 1px 8px rgba(0, 0, 0, 0.35)" }}
+          >
             {t.hero.subheadline}
           </p>
 

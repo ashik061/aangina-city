@@ -46,10 +46,10 @@ export function Booking() {
           alt=""
           fill
           sizes="100vw"
-          className="object-cover opacity-50"
+          className="object-cover opacity-80"
           aria-hidden="true"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-brand-900/70 via-brand-900/85 to-brand-900" />
+        <div className="absolute inset-0 bg-gradient-to-b from-brand-900/45 via-brand-900/60 to-brand-900/90" />
         <Container className="relative flex h-full flex-col items-center justify-center text-center">
           <span className="mb-3 inline-block text-xs font-semibold uppercase tracking-widest text-lime-400 sm:text-sm">
             {t.booking.eyebrow}

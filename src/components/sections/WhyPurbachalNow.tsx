@@ -19,13 +19,15 @@ export function WhyPurbachalNow() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [muted, setMuted] = useState(true);
 
-  // Callback ref (not a JSX `muted` prop) so the imperative toggle below
-  // isn't fought by React re-forcing the attribute back to true on render.
-  function attachVideoRef(el: HTMLVideoElement | null) {
-    videoRef.current = el;
-    if (el) el.muted = true;
-  }
-
+  // `muted` stays a plain constant boolean attribute in the JSX below (not
+  // bound to the `muted` state), so it's part of the static HTML from the
+  // first paint, which browsers require for autoplay-without-a-gesture to
+  // be granted at all. Since its value never changes between renders,
+  // React never re-touches it after mount, so the imperative toggle here
+  // sticks. Setting `.muted = true` only via a ref/effect (no attribute in
+  // the initial HTML) was the bug: the static export's video autoplayed
+  // for the browser's native parser before React ever ran, so it was
+  // evaluated as unmuted and blocked before any JS could intervene.
   function toggleSound() {
     const video = videoRef.current;
     if (!video) return;
@@ -77,9 +79,10 @@ export function WhyPurbachalNow() {
                   purpose (no parallax overscan needed at this size). */}
               <div className="relative aspect-9/16 overflow-hidden rounded-3xl shadow-card-hover ring-1 ring-white/10">
                 <video
-                  ref={attachVideoRef}
+                  ref={videoRef}
                   className="h-full w-full object-cover"
                   autoPlay
+                  muted
                   loop
                   playsInline
                   aria-label={t.hero.videoAlt}
