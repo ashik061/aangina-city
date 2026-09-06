@@ -34,7 +34,7 @@ export function submitBooking(data: BookingFormData): { mailtoUrl: string } {
   window.open(waUrl, "_blank", "noopener,noreferrer");
 
   const mailtoUrl = `mailto:${siteConfig.email}?subject=${encodeURIComponent(
-    "Site Visit Request — Aangina City Purbachal"
+    "Site Visit Request: Aangina City Purbachal"
   )}&body=${encodeURIComponent(message)}`;
 
   return { mailtoUrl };
