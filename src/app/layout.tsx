@@ -112,6 +112,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang={content[siteConfig.defaultLang].htmlLang}
       data-lang={siteConfig.defaultLang}
       className={`${poppins.variable} ${inter.variable} ${hindSiliguri.variable} ${anekBangla.variable}`}
+      suppressHydrationWarning
     >
       <head>
         <script
@@ -119,7 +120,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="bg-bg text-ink antialiased">
+      <body className="bg-bg text-ink antialiased" suppressHydrationWarning>
         <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>

@@ -47,6 +47,9 @@ Metadata API in layout/page (title, description, OG, Twitter, themeColor #14532D
 ## Deploy (Cloudflare Pages)
 Static export → connect GitHub repo in Cloudflare Pages. Preset **Next.js (Static HTML Export)**, build `npx next build`, output dir **`out`**, root `web`, `NODE_VERSION=20`. Add domain aanginacity.com after first deploy. See `DEPLOY.md`.
 
+## Known non-bug: browser-extension hydration warning
+`<html>`/`<body>` in `layout.tsx` carry `suppressHydrationWarning` on purpose. Extensions like Grammarly (`data-gr-ext-installed`, `data-new-gr-c-s-check-loaded`) and ColorZilla (`cz-shortcut-listen`) inject attributes onto those two elements before React hydrates, which otherwise logs a scary but harmless hydration-mismatch warning in dev. This only suppresses attribute-mismatch warnings on `<html>`/`<body>` themselves, not real hydration bugs in children — don't "fix" it further or remove it chasing this warning.
+
 ## Workflow
 Ask before assuming missing content/assets. Commit after each working milestone. Footer credit: "Powered by BrandDebug" → https://branddebug.com/ (opens in a new tab), from `siteConfig.credit`.
 
