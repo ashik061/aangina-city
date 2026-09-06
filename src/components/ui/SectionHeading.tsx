@@ -3,11 +3,13 @@ import { Reveal } from "./Reveal";
 export function SectionHeading({
   eyebrow,
   title,
+  intro,
   align = "center",
   light = false,
 }: {
   eyebrow?: string;
   title: string;
+  intro?: string;
   align?: "center" | "left";
   light?: boolean;
 }) {
@@ -24,12 +26,21 @@ export function SectionHeading({
           </span>
         )}
         <h2
-          className={`font-heading text-3xl sm:text-4xl md:text-5xl font-bold leading-tight tracking-tight ${
-            light ? "text-white" : "text-ink"
-          }`}
+          className={`heading-accent font-heading text-3xl sm:text-4xl md:text-5xl font-bold leading-tight tracking-tight ${
+            align === "center" ? "center" : ""
+          } ${light ? "text-white" : "text-ink"}`}
         >
           {title}
         </h2>
+        {intro && (
+          <p
+            className={`mt-5 text-base leading-relaxed sm:text-lg ${
+              light ? "text-white/80" : "text-muted"
+            }`}
+          >
+            {intro}
+          </p>
+        )}
       </div>
     </Reveal>
   );

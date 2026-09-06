@@ -34,7 +34,7 @@ A premium, conversion-focused **single-page landing site** for **Aangina City Pu
 - Contacts: +8801335156555, +8801335156560; info@aanginacity.com; www.aanginacity.com. Marketing office: Nikunja 01, Dhaka. Tagline: "Live Elevated. Live Aangina." / "From Land to Lifestyle".
 
 ## Sections (top→bottom)
-Navbar · Hero(#home) · Stats · Why Choose Us(#why) · Project Details(#project: location, amenities, master plan, virtual tour) · Company(#company) · FAQ · Booking/CTA(#contact) · Contact+map · Footer.
+Navbar · Hero(#home) · Stats · Why Choose Us(#why) · Why Purbachal, Why Now · Project Details(#project: location, amenities, master plan) · Virtual Tour · How to Own Your Plot · Company(#company) · FAQ · Booking/CTA(#contact) · Contact+map · Footer.
 
 ## SEO / a11y must-haves
 Metadata API in layout/page (title, description, OG, Twitter, themeColor #14532D, favicon). JSON-LD (Organization/RealEstateAgent + Place). One `<h1>`. `next/image` (unoptimized) + alt + lazy. Smooth-scroll with sticky-header offset. Focus states, aria labels. Mobile-first, fast.

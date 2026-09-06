@@ -9,6 +9,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { MotionConfig } from "framer-motion";
 import { content, type Language, type SiteContent } from "@/content/site";
 import { siteConfig } from "@/config/site";
 
@@ -66,7 +67,13 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     [lang, setLang, toggleLang]
   );
 
-  return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
+  return (
+    <LanguageContext.Provider value={value}>
+      {/* "user" honours the OS/browser prefers-reduced-motion setting globally
+          for every framer-motion animation, without touching each component. */}
+      <MotionConfig reducedMotion="user">{children}</MotionConfig>
+    </LanguageContext.Provider>
+  );
 }
 
 export function useLanguage() {
