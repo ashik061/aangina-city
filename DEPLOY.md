@@ -9,17 +9,43 @@ git remote add origin <your-repo-url>
 git push -u origin main
 ```
 
-## 2. Connect to Cloudflare Pages
+## 2. Connect to Cloudflare
 
-1. Cloudflare dashboard → **Workers & Pages** → **Create application** → **Pages** → **Connect to Git**.
-2. Pick this repository.
-3. Build settings:
-   - **Framework preset:** Next.js (Static HTML Export)
-   - **Build command:** `npx next build`
-   - **Build output directory:** `out`
-   - **Root directory:** leave as `/` (repo root — this project is not nested in a `web/` subfolder)
-4. Environment variables: add **`NODE_VERSION`** = `20` (Settings → Environment variables).
-5. Deploy. First build takes a couple of minutes.
+Cloudflare has two different git-connected paths that end up in the same
+dashboard area, and they behave very differently for this project:
+
+- **Classic Pages** (if your dashboard still offers it): **Workers & Pages**
+  → **Create application** → **Pages** tab → **Connect to Git**. Build
+  settings:
+  - **Framework preset:** Next.js (Static HTML Export)
+  - **Build command:** `npx next build`
+  - **Build output directory:** `out`
+  - **Root directory:** leave as `/` (repo root)
+  - Environment variables: add **`NODE_VERSION`** = `20`.
+
+- **Workers (git-connected "Workers Builds")**: newer Cloudflare accounts
+  may only offer this path, and it **auto-detects "Next.js" and tries to
+  deploy it as a full SSR Worker via the OpenNext adapter** by running
+  `npx wrangler deploy` after the build. That fails for this project —
+  `next.config.js` has `output: 'export'` (a pure static site, no server),
+  so OpenNext's build step goes looking for a standalone server bundle
+  (`.next/standalone/.next/server/pages-manifest.json`) that a static
+  export never produces, and errors with `ENOENT`.
+
+  The fix already lives in this repo: **`wrangler.jsonc`** at the root
+  declares an assets-only Worker (`assets.directory: "./out"`, no `main`
+  script), so `wrangler deploy` uploads the static export directly instead
+  of invoking OpenNext. With that file present, just keep the
+  auto-detected settings:
+  - **Build command:** `npm run build`
+  - **Deploy command:** `npx wrangler deploy`
+
+  Verify locally before pushing if this ever breaks again:
+  `npx wrangler deploy --dry-run` after `npm run build` — it should read
+  the files from `out/` and print `No bindings found. --dry-run: exiting
+  now.` with no mention of OpenNext.
+
+Either path: deploy, and the first build takes a couple of minutes.
 
 ## 3. Custom domain
 

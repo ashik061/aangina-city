@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // This site is a pure static export (next.config.js has output: 'export',
+  // no server, no API routes). Without this file, `wrangler deploy` finds
+  // no wrangler config, assumes it should run the Next.js app as a full SSR
+  // Worker via the OpenNext adapter, and fails looking for a standalone
+  // server build that a static export never produces. Declaring `assets`
+  // with no `main` script tells wrangler to just upload `out/` as static
+  // files instead, which is all this project needs.
+  "name": "aangina-city",
+  "compatibility_date": "2026-09-03",
+  "assets": {
+    "directory": "./out"
+  }
+}

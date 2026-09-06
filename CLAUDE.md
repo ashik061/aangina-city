@@ -44,8 +44,8 @@ Navbar · Hero(#home) · Stats · Why Choose Us(#why) · Why Purbachal, Why Now 
 ## SEO / a11y must-haves
 Metadata API in layout/page (title, description, OG, Twitter, themeColor #14532D, favicon). JSON-LD (Organization/RealEstateAgent + Place). One `<h1>`. `next/image` (unoptimized) + alt + lazy. Smooth-scroll with sticky-header offset. Focus states, aria labels. Mobile-first, fast.
 
-## Deploy (Cloudflare Pages)
-Static export → connect GitHub repo in Cloudflare Pages. Preset **Next.js (Static HTML Export)**, build `npx next build`, output dir **`out`**, root `web`, `NODE_VERSION=20`. Add domain aanginacity.com after first deploy. See `DEPLOY.md`.
+## Deploy (Cloudflare)
+Static export, root directory is `/` (repo root, no `web/` subfolder). If the Cloudflare project is classic Pages: preset **Next.js (Static HTML Export)**, build `npx next build`, output dir `out`, `NODE_VERSION=20`. If it's a git-connected **Workers** project instead (newer Cloudflare accounts may only offer this), it auto-detects Next.js and tries to deploy via the OpenNext SSR adapter, which fails (`ENOENT ... pages-manifest.json`) since this is a static export with no server — `wrangler.jsonc` at the repo root (assets-only, `directory: "./out"`, no `main`) is what makes `wrangler deploy` upload the static files directly instead. Don't delete that file. Add domain aanginacity.com after first deploy. See `DEPLOY.md`.
 
 ## Known non-bug: browser-extension hydration warning
 `<html>`/`<body>` in `layout.tsx` carry `suppressHydrationWarning` on purpose. Extensions like Grammarly (`data-gr-ext-installed`, `data-new-gr-c-s-check-loaded`) and ColorZilla (`cz-shortcut-listen`) inject attributes onto those two elements before React hydrates, which otherwise logs a scary but harmless hydration-mismatch warning in dev. This only suppresses attribute-mismatch warnings on `<html>`/`<body>` themselves, not real hydration bugs in children — don't "fix" it further or remove it chasing this warning.
