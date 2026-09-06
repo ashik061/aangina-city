@@ -174,8 +174,6 @@ export const content = {
         title: "Virtual Tour",
         body: "Take a walk through Aangina City before you visit.",
         videoAlt: "Aangina City Purbachal virtual tour video",
-        playLabel: "Play virtual tour",
-        closeLabel: "Close virtual tour",
       },
       gallery: {
         title: "Gallery",
@@ -484,8 +482,6 @@ export const content = {
         title: "ভার্চুয়াল ট্যুর দেখুন",
         body: "ভিজিটে আসার আগেই চোখের সামনে দেখে নিন পুরো আঙিনা সিটি।",
         videoAlt: "আঙিনা সিটি পূর্বাচল ভার্চুয়াল ট্যুর ভিডিও",
-        playLabel: "ভার্চুয়াল ট্যুর চালু করুন",
-        closeLabel: "ভার্চুয়াল ট্যুর বন্ধ করুন",
       },
       gallery: {
         title: "গ্যালারি",

@@ -76,15 +76,21 @@ function LocationConnectivity() {
         <h4 className="font-heading mt-16 text-center text-xl font-bold text-ink sm:text-2xl">
           {location.distances.title}
         </h4>
-        <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+        <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {location.distances.items.map((item, i) => (
             <Reveal key={item.landmark} delay={i * 0.06}>
-              <div className="flex h-full flex-col items-center gap-2 rounded-2xl bg-cream p-5 text-center shadow-card">
-                <Car size={22} className="text-brand-600" strokeWidth={2} />
-                <span className="font-heading text-lg font-bold text-brand-900">{item.time}</span>
-                <span className="text-xs font-medium leading-snug text-muted">
-                  {item.landmark}
+              <div className="group flex h-full items-center gap-3 rounded-2xl bg-brand-900 p-4 shadow-card transition-transform duration-300 hover:-translate-y-1">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/10 transition-colors duration-300 group-hover:bg-lime-400/20">
+                  <Car size={19} className="text-lime-400" strokeWidth={2} />
                 </span>
+                <div className="min-w-0">
+                  <span className="font-heading block text-lg font-bold leading-none text-white">
+                    {item.time}
+                  </span>
+                  <span className="mt-1 block text-xs font-medium leading-snug text-white/70">
+                    {item.landmark}
+                  </span>
+                </div>
               </div>
             </Reveal>
           ))}

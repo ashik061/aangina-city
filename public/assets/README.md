@@ -12,8 +12,8 @@ and the site picks it up automatically. Nothing else needs to change.
 | `logo-horizontal-white.png` | Footer logo | White, transparent background. For the deep-green footer. |
 | `icon-square.png` | Favicon / apple touch icon | Square mark. |
 | `apple-touch-icon.png` | iOS home screen icon | Same square mark. |
-| `hero-reel.mp4` | Hero video | Full, framed video on the homepage. |
-| `tour.mp4` | Virtual Tour video (in the lightbox) | Plays when the play button is clicked. |
+| `hero-reel.mp4` | Hero video | Plays inline, right side of the hero, autoplay muted. |
+| `tour.mp4` | Virtual Tour video | Plays inline in the Virtual Tour section, autoplay muted with controls. |
 | `og-image.jpg` | Social share preview (Facebook/WhatsApp/Twitter link previews) | 1600 x 628 recommended. |
 | `gallery/gallery-lifestyle.jpg` | Gallery | Real project photography. |
 | `gallery/gallery-amenities.jpg` | Gallery | Real project photography. |
@@ -28,10 +28,9 @@ filename and dimensions (or close to them) to replace one.
 
 | Filename | Used for | Recommended size |
 |---|---|---|
-| `hero-poster.jpg` | Poster frame shown before the hero video plays | 1600 x 900 (16:9) |
 | `master-plan.jpg` | Master Plan & Plots section | 1600 x 1200 (4:3) |
 | `company.jpg` | Company section photo | 1600 x 1200 (4:3) |
-| `tour-poster.jpg` | Virtual Tour thumbnail (behind the play button) | 1600 x 900 (16:9) |
+| `tour-poster.jpg` | Fallback poster shown only if the tour video can't autoplay | 1600 x 900 (16:9) |
 | `iso-9001.png` | ISO 9001:2015 certification badge (Company section) | 480 x 480, transparent background |
 | `gallery-1.jpg`, `gallery-2.jpg`, `gallery-3.jpg` | Spare gallery slots (not currently wired; the live Gallery uses the real photos in `gallery/` above) | 1200 x 1200 (square) |
 

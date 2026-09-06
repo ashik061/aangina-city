@@ -17,7 +17,6 @@ export const siteConfig = {
   ogImage: "/assets/og-image.jpg",
 
   hero: {
-    poster: "/assets/hero-poster.jpg",
     video: "/assets/hero-reel.mp4",
   },
   tour: {
