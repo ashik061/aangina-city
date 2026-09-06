@@ -33,13 +33,20 @@ export function Hero() {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: "easeOut" }}
-          className="mx-auto max-w-2xl"
+          className="mx-auto max-w-4xl"
         >
           <span className="mb-5 inline-block rounded-full border border-lime-400/40 bg-white/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-lime-400 backdrop-blur-sm sm:text-sm">
             {t.hero.eyebrow}
           </span>
 
-          <h1 className="font-heading text-4xl font-bold leading-[1.15] tracking-tight text-white sm:text-5xl lg:text-[3.4rem]">
+          {/* English is longer than the Bangla original, so it gets its own
+              (smaller) size scale to still land on one line from tablet up,
+              inside the wider max-w-4xl wrapper above. */}
+          <h1
+            className={`font-heading font-bold leading-[1.15] tracking-tight text-white ${
+              t.lang === "en" ? "text-3xl sm:text-4xl lg:text-[3.2rem]" : "text-4xl sm:text-5xl lg:text-[3.4rem]"
+            }`}
+          >
             {t.hero.h1}
           </h1>
 

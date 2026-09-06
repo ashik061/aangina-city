@@ -18,7 +18,7 @@ A premium, conversion-focused **single-page landing site** for **Aangina City Pu
 - `src/config/site.ts` — ALL assets, links, contacts, `defaultLang`, video paths, `mapEmbedUrl`.
 
 ## Bilingual
-- `LanguageProvider` (context) + `useLanguage()`, no i18n lib. Toggle swaps everything. **Default Bangla** (`config.defaultLang="bn"`). Persist in localStorage; set `document.documentElement.lang` on mount. Fonts via `next/font/google`.
+- `LanguageProvider` (context) + `useLanguage()`, no i18n lib. Toggle swaps everything. **Default English** (`config.defaultLang="en"`); visitors can switch to Bangla. Persist in localStorage; set `document.documentElement.lang` on mount. Fonts via `next/font/google`.
 - **Bangla is the primary voice**, English is secondary. Bangla copy should read as a native Bangladeshi real-estate copywriter would write it, warm and confident, not a literal word-for-word translation of the English.
 
 ## Brand / design tokens

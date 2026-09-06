@@ -53,7 +53,7 @@ export function WhyPurbachalNow() {
             </div>
           </div>
 
-          <div className="relative mx-auto w-full max-w-55 lg:col-span-2">
+          <div className="relative mx-auto w-full max-w-64 lg:col-span-2">
             <Reveal delay={0.15}>
               {/* Real 9:16 vertical reel, framed at its exact aspect ratio so
                   the whole frame is visible with no cropping, kept small on

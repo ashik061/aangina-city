@@ -4,7 +4,7 @@
 
 export const siteConfig = {
   name: "Aangina City Purbachal",
-  defaultLang: "bn" as const,
+  defaultLang: "en" as const,
 
   // Square mark, used as a fallback logo and for the favicon/apple-touch-icon.
   logo: "/assets/icon-square.png",
