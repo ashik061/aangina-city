@@ -23,11 +23,10 @@ export function Hero() {
         className="object-cover"
         aria-hidden="true"
       />
-      {/* Scrim: a soft green glow confined to the top-right corner only, so
-          the left side of the photo stays untouched and blends naturally.
-          A short, neutral fade behind just the navbar row keeps the logo
-          and nav links readable without darkening the rest of the image. */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_65%_65%_at_top_right,_rgba(20,83,45,0.5)_0%,_rgba(20,83,45,0)_70%)]" />
+      {/* Scrim: a moderate green wash across the whole photo, lighter on
+          the left and stronger on the right, plus a short fade behind the
+          navbar row for logo/link contrast. */}
+      <div className="absolute inset-0 bg-gradient-to-r from-brand-900/30 to-brand-900/78" />
       <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/35 to-transparent" />
 
       <Container className="relative z-10 py-28 text-center sm:py-32">
