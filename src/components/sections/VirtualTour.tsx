@@ -29,9 +29,11 @@ export function VirtualTour() {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <div className="relative mx-auto mt-10 aspect-video max-w-4xl overflow-hidden rounded-2xl shadow-card-hover ring-1 ring-white/10">
+          {/* Tour video is 1268x718, not quite 16:9, so the frame matches
+              its exact aspect ratio with no cropping or letterboxing. */}
+          <div className="relative mx-auto mt-10 aspect-1268/718 max-w-4xl overflow-hidden rounded-2xl shadow-card-hover ring-1 ring-white/10">
             <video
-              className="h-full w-full object-cover"
+              className="h-full w-full object-contain"
               autoPlay
               muted
               loop

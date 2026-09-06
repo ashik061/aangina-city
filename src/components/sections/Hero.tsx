@@ -75,9 +75,12 @@ export function Hero() {
             initial={{ opacity: 0, y: 32 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut", delay: 0.15 }}
-            className="relative"
+            className="relative mx-auto w-full max-w-[340px] sm:max-w-[380px] lg:ml-auto lg:mr-0"
           >
-            <div className="relative aspect-video overflow-hidden rounded-3xl shadow-card-hover ring-1 ring-brand-900/10">
+            {/* Reel is a real 9:16 vertical video (720x1280), so the frame
+                matches that exact aspect ratio, capped to a phone-reel width
+                instead of stretching to fill the column. */}
+            <div className="relative aspect-9/16 overflow-hidden rounded-3xl shadow-card-hover ring-1 ring-brand-900/10">
               {siteConfig.hero.video && (
                 <video
                   ref={attachVideoRef}
