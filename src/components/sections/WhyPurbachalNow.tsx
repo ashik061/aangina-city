@@ -1,6 +1,7 @@
 "use client";
 
-import { MapPinned, LineChart, ShieldCheck } from "lucide-react";
+import { useRef, useState } from "react";
+import { MapPinned, LineChart, ShieldCheck, Volume2, VolumeX } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { useLanguage } from "@/lib/language-context";
 import { siteConfig } from "@/config/site";
@@ -15,6 +16,22 @@ const icons: Record<string, LucideIcon> = {
 
 export function WhyPurbachalNow() {
   const { t } = useLanguage();
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [muted, setMuted] = useState(true);
+
+  // Callback ref (not a JSX `muted` prop) so the imperative toggle below
+  // isn't fought by React re-forcing the attribute back to true on render.
+  function attachVideoRef(el: HTMLVideoElement | null) {
+    videoRef.current = el;
+    if (el) el.muted = true;
+  }
+
+  function toggleSound() {
+    const video = videoRef.current;
+    if (!video) return;
+    video.muted = !video.muted;
+    setMuted(video.muted);
+  }
 
   return (
     <section className="bg-brand-900 py-24 sm:py-32">
@@ -60,9 +77,9 @@ export function WhyPurbachalNow() {
                   purpose (no parallax overscan needed at this size). */}
               <div className="relative aspect-9/16 overflow-hidden rounded-3xl shadow-card-hover ring-1 ring-white/10">
                 <video
+                  ref={attachVideoRef}
                   className="h-full w-full object-cover"
                   autoPlay
-                  muted
                   loop
                   playsInline
                   aria-label={t.hero.videoAlt}
@@ -70,6 +87,14 @@ export function WhyPurbachalNow() {
                   <source src={siteConfig.hero.video} type="video/mp4" />
                 </video>
                 <div className="absolute inset-0 bg-gradient-to-t from-brand-900/40 via-transparent to-transparent" />
+                <button
+                  type="button"
+                  onClick={toggleSound}
+                  aria-label={muted ? t.whyNow.unmuteLabel : t.whyNow.muteLabel}
+                  className="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-sm transition-colors hover:bg-black/70"
+                >
+                  {muted ? <VolumeX size={16} /> : <Volume2 size={16} />}
+                </button>
               </div>
             </Reveal>
           </div>

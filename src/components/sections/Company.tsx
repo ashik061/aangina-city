@@ -24,14 +24,17 @@ export function Company() {
         <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-2 lg:gap-20">
           <Reveal variantType="slide-left">
             {/* Two stacked photos rather than one, so the developer reads as
-                more than a single stock shot. */}
-            <div className="flex flex-col gap-5">
-              <div className="relative aspect-4/3 overflow-hidden rounded-3xl shadow-card-hover">
+                more than a single stock shot. Each is framed at its own
+                real aspect ratio so the whole photo stays visible (no
+                cropping), and the stack is capped narrower than the full
+                column so the photos read as a modest, tidy size. */}
+            <div className="mx-auto flex max-w-md flex-col gap-5 lg:mx-0">
+              <div className="relative aspect-1293/1093 overflow-hidden rounded-3xl shadow-card-hover">
                 <Image
                   src={siteConfig.companyImages[0]}
                   alt={t.company.imageAlt}
                   fill
-                  sizes="(min-width: 1024px) 45vw, 90vw"
+                  sizes="(min-width: 1024px) 28rem, 90vw"
                   className="object-cover"
                 />
               </div>
@@ -40,7 +43,7 @@ export function Company() {
                   src={siteConfig.companyImages[1]}
                   alt={t.company.imageAlt2}
                   fill
-                  sizes="(min-width: 1024px) 45vw, 90vw"
+                  sizes="(min-width: 1024px) 28rem, 90vw"
                   className="object-cover"
                 />
               </div>

@@ -87,6 +87,8 @@ export const content = {
       eyebrow: "The Investment Case",
       title: "Why Purbachal, Why Now",
       intro: "Purbachal is becoming Dhaka's next major hub, and prices rarely wait.",
+      muteLabel: "Mute video",
+      unmuteLabel: "Unmute video",
       points: [
         {
           id: "future",
@@ -121,7 +123,7 @@ export const content = {
           "Wide internal roads and a grand entry",
           "A calm lake drive and waterfront",
         ],
-        mapNote: "Interactive map coming soon. Call us and we will guide you in.",
+        mapNote: "Still can't find us? Call us and we will guide you in.",
         distances: {
           title: "Everything Is Close By",
           items: [
@@ -389,6 +391,8 @@ export const content = {
       eyebrow: "বিনিয়োগের যুক্তি",
       title: "কেন পূর্বাচল, কেন এখন",
       intro: "পূর্বাচল হয়ে উঠছে ঢাকার পরবর্তী বড় ঠিকানা, আর এমন সুযোগের জন্য অপেক্ষা করাটাই বোকামি।",
+      muteLabel: "ভিডিওর শব্দ বন্ধ করুন",
+      unmuteLabel: "ভিডিওর শব্দ চালু করুন",
       points: [
         {
           id: "future",
@@ -423,7 +427,7 @@ export const content = {
           "প্রশস্ত অভ্যন্তরীণ রাস্তা ও দৃষ্টিনন্দন প্রবেশপথ",
           "শান্ত লেকড্রাইভ ও জলাধার ঘেঁষা পরিবেশ",
         ],
-        mapNote: "ইন্টারঅ্যাক্টিভ মানচিত্র শীঘ্রই আসছে। এখন কল করুন, আমরাই পথ দেখিয়ে দেব।",
+        mapNote: "খুঁজে পেতে সমস্যা হচ্ছে? কল করুন, আমরাই পথ দেখিয়ে দেব।",
         distances: {
           title: "সবকিছুই হাতের নাগালে",
           items: [

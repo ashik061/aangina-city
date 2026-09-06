@@ -61,10 +61,13 @@ export const siteConfig = {
     facebook: "https://www.facebook.com/p/AAngina-City-Purbachal-61579401410735/",
     instagram: "https://www.instagram.com/aanginacity/",
   },
-  // Real location map graphic; clicking it opens the actual Google Maps
-  // pin in a new tab.
+  // Real location map graphic (shown in the Project section) and the
+  // actual Google Maps location (coordinates from the client's map:
+  // 23.88534935, 90.61163384), embedded live in Contact and linked out
+  // to the real Google Maps app from both places.
   mapImage: "/assets/location-map.jpg",
   mapUrl: "https://maps.app.goo.gl/Fa6VqUmq8CKoqX379",
+  mapEmbedUrl: "https://www.google.com/maps?q=23.88534935,90.61163384&z=14&output=embed",
 
   addresses: {
     corporate: "House 24, Road 9/B, Nikunja 1, Dhaka 1229",

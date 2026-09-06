@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import {
-  MapPin,
   Landmark,
   Droplets,
   Clapperboard,
@@ -61,14 +60,16 @@ function LocationConnectivity() {
           </div>
         </Reveal>
         <Reveal delay={0.1} variantType="slide-right">
-          <div className="relative flex h-full min-h-[300px] items-center justify-center overflow-hidden rounded-3xl border border-brand-900/10 bg-cream text-center">
-            <div className="p-8">
-              <span className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-white shadow-card">
-                <MapPin size={26} className="text-brand-600" />
-              </span>
-              <p className="text-sm font-medium text-muted">{location.mapNote}</p>
-            </div>
+          <div className="relative aspect-1429/1101 overflow-hidden rounded-3xl shadow-card-hover">
+            <Image
+              src={siteConfig.mapImage}
+              alt={location.title}
+              fill
+              sizes="(min-width: 1024px) 45vw, 90vw"
+              className="object-cover"
+            />
           </div>
+          <p className="mt-4 text-center text-sm font-medium text-muted">{location.mapNote}</p>
         </Reveal>
       </div>
 
