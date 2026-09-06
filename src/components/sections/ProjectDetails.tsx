@@ -16,6 +16,7 @@ import {
   Waves,
   ShieldCheck,
   CheckCircle2,
+  Car,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { motion } from "framer-motion";
@@ -48,23 +49,45 @@ function LocationConnectivity() {
   const { location } = t.project;
 
   return (
-    <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-14">
-      <Reveal variantType="slide-left">
-        <h3 className="font-heading text-2xl font-bold text-ink sm:text-3xl">{location.title}</h3>
-        <p className="mt-2 text-base text-muted">{location.intro}</p>
-        <div className="mt-8">
-          <Timeline items={[...location.items]} />
-        </div>
-      </Reveal>
-      <Reveal delay={0.1} variantType="slide-right">
-        <div className="relative flex h-full min-h-[300px] items-center justify-center overflow-hidden rounded-3xl border border-brand-900/10 bg-cream text-center">
-          <div className="bg-leaf-pattern absolute inset-0 opacity-[0.08]" aria-hidden="true" />
-          <div className="relative p-8">
-            <span className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-white shadow-card">
-              <MapPin size={26} className="text-brand-600" />
-            </span>
-            <p className="text-sm font-medium text-muted">{location.mapNote}</p>
+    <div>
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-14">
+        <Reveal variantType="slide-left">
+          <h3 className="font-heading text-2xl font-bold text-ink sm:text-3xl">
+            {location.title}
+          </h3>
+          <p className="mt-2 text-base text-muted">{location.intro}</p>
+          <div className="mt-8">
+            <Timeline items={[...location.items]} />
           </div>
+        </Reveal>
+        <Reveal delay={0.1} variantType="slide-right">
+          <div className="relative flex h-full min-h-[300px] items-center justify-center overflow-hidden rounded-3xl border border-brand-900/10 bg-cream text-center">
+            <div className="p-8">
+              <span className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-white shadow-card">
+                <MapPin size={26} className="text-brand-600" />
+              </span>
+              <p className="text-sm font-medium text-muted">{location.mapNote}</p>
+            </div>
+          </div>
+        </Reveal>
+      </div>
+
+      <Reveal delay={0.15}>
+        <h4 className="font-heading mt-16 text-center text-xl font-bold text-ink sm:text-2xl">
+          {location.distances.title}
+        </h4>
+        <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+          {location.distances.items.map((item, i) => (
+            <Reveal key={item.landmark} delay={i * 0.06}>
+              <div className="flex h-full flex-col items-center gap-2 rounded-2xl bg-cream p-5 text-center shadow-card">
+                <Car size={22} className="text-brand-600" strokeWidth={2} />
+                <span className="font-heading text-lg font-bold text-brand-900">{item.time}</span>
+                <span className="text-xs font-medium leading-snug text-muted">
+                  {item.landmark}
+                </span>
+              </div>
+            </Reveal>
+          ))}
         </div>
       </Reveal>
     </div>

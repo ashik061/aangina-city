@@ -17,7 +17,6 @@ const icons: Record<string, LucideIcon> = {
 
 export function Company() {
   const { t } = useLanguage();
-  const image = siteConfig.gallery[3] ?? siteConfig.gallery[0];
 
   return (
     <section id="company" className="scroll-mt-24 bg-bg py-24 sm:py-32">
@@ -26,15 +25,22 @@ export function Company() {
           <Reveal variantType="slide-left">
             <div className="relative aspect-4/3 overflow-hidden rounded-3xl shadow-card-hover">
               <Image
-                src={image.src}
+                src={siteConfig.companyImage}
                 alt={t.company.imageAlt}
                 fill
                 sizes="(min-width: 1024px) 45vw, 90vw"
                 className="object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-brand-900/50 via-transparent to-transparent" />
-              <div className="absolute bottom-5 left-5 inline-flex items-center gap-2 rounded-full bg-white/95 px-4 py-2 text-xs font-semibold text-brand-900 shadow-card sm:text-sm">
-                <BadgeCheck size={16} className="text-brand-700" />
+              <div className="absolute bottom-5 left-5 flex items-center gap-2 rounded-full bg-white/95 py-1.5 pl-1.5 pr-4 text-xs font-semibold text-brand-900 shadow-card sm:text-sm">
+                <Image
+                  src={siteConfig.isoBadge}
+                  alt=""
+                  width={32}
+                  height={32}
+                  className="h-8 w-8 shrink-0"
+                  aria-hidden="true"
+                />
                 {t.company.isoLabel}
               </div>
             </div>

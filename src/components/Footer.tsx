@@ -4,6 +4,7 @@ import { BadgeCheck } from "lucide-react";
 import { useLanguage } from "@/lib/language-context";
 import { siteConfig } from "@/config/site";
 import { FacebookIcon } from "@/components/ui/FacebookIcon";
+import { InstagramIcon } from "@/components/ui/InstagramIcon";
 import { Container } from "@/components/ui/Container";
 import { Logo } from "@/components/ui/Logo";
 
@@ -18,13 +19,17 @@ export function Footer() {
     { id: "contact", label: t.nav.contact },
   ];
 
+  const socials = [
+    { label: t.contact.facebookLabel, href: siteConfig.social.facebook, Icon: FacebookIcon },
+    { label: t.contact.instagramLabel, href: siteConfig.social.instagram, Icon: InstagramIcon },
+  ];
+
   return (
-    <footer className="relative overflow-hidden bg-brand-900 pt-16 pb-8 text-white/80">
-      <div className="bg-leaf-pattern pointer-events-none absolute inset-0 opacity-[0.05]" aria-hidden="true" />
-      <Container className="relative">
+    <footer className="bg-brand-900 pt-16 pb-8 text-white/80">
+      <Container>
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div className="sm:col-span-2 lg:col-span-1">
-            <Logo alt={t.footer.logoAlt} className="h-11" />
+            <Logo alt={t.footer.logoAlt} tone="light" className="h-11" />
             <p className="font-heading mt-4 text-lg font-semibold text-white">
               {t.footer.tagline}
             </p>
@@ -82,23 +87,35 @@ export function Footer() {
 
           <div>
             <h3 className="text-sm font-semibold uppercase tracking-wide text-lime-400">
-              {t.contact.facebookLabel}
+              {t.contact.facebookLabel} & {t.contact.instagramLabel}
             </h3>
-            <a
-              href={siteConfig.social.facebook}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={t.contact.facebookLabel}
-              className="mt-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-white/20 hover:text-white"
-            >
-              <FacebookIcon size={18} />
-            </a>
+            <div className="mt-4 flex items-center gap-3">
+              {socials.map(({ label, href, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-white/20 hover:text-white"
+                >
+                  <Icon size={18} />
+                </a>
+              ))}
+            </div>
           </div>
         </div>
 
         <div className="mt-12 flex flex-col items-center gap-3 border-t border-white/10 pt-6 text-center text-xs text-white/60 sm:flex-row sm:justify-between sm:text-left">
           <p>{t.footer.copyright}</p>
-          <p>{t.footer.credit}</p>
+          <a
+            href={siteConfig.credit.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-white"
+          >
+            {siteConfig.credit.label}
+          </a>
         </div>
       </Container>
     </footer>

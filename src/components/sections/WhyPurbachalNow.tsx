@@ -25,10 +25,8 @@ export function WhyPurbachalNow() {
   const image = siteConfig.gallery[2] ?? siteConfig.gallery[0];
 
   return (
-    <section className="relative overflow-hidden bg-brand-900 py-24 sm:py-32">
-      <div className="bg-leaf-pattern pointer-events-none absolute inset-0 opacity-[0.05]" aria-hidden="true" />
-
-      <Container className="relative">
+    <section className="bg-brand-900 py-24 sm:py-32">
+      <Container>
         <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-5 lg:gap-16">
           <div className="lg:col-span-3">
             <Reveal>

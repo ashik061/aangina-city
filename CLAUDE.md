@@ -19,6 +19,7 @@ A premium, conversion-focused **single-page landing site** for **Aangina City Pu
 
 ## Bilingual
 - `LanguageProvider` (context) + `useLanguage()`, no i18n lib. Toggle swaps everything. **Default Bangla** (`config.defaultLang="bn"`). Persist in localStorage; set `document.documentElement.lang` on mount. Fonts via `next/font/google`.
+- **Bangla is the primary voice**, English is secondary. Bangla copy should read as a native Bangladeshi real-estate copywriter would write it, warm and confident, not a literal word-for-word translation of the English.
 
 ## Brand / design tokens
 - Green `#14532D` (primary), `#2E7D32`, lime `#7CB342` (accent, lime→green gradients), cream `#F6F4EE` (cards), bg `#FFFFFF`/`#FAFAF7`, text `#1A1A1A`, muted `#5B6B5F`.
@@ -26,12 +27,16 @@ A premium, conversion-focused **single-page landing site** for **Aangina City Pu
 - Fonts: Poppins (EN headings), Inter (EN body), Hind Siliguri / Anek Bangla (Bangla). Spacious, premium. No shadcn-purple, no generic gradients, no emoji icons.
 
 ## Assets
-- Logo `public/assets/logo.png`. Videos `public/assets/hero-reel.mp4` (hero) + `public/assets/tour.mp4` (Virtual Tour). Config-driven, one-line swap. Real hero/master-plan/gallery/OG images generated later (see `Aangina_City_Image_Prompts.md`).
+- Real client assets: `public/assets/logo-horizontal.png` (dark, navbar) + `logo-horizontal-white.png` (white, footer) + `icon-square.png`/`apple-touch-icon.png` (favicon), `hero-reel.mp4` (hero video), `tour.mp4` (Virtual Tour), `og-image.jpg`, and the four real photos in `public/assets/gallery/`.
+- Placeholder assets (swap in real photography later, same filename): `hero-poster.jpg`, `master-plan.jpg`, `company.jpg`, `tour-poster.jpg`, `iso-9001.png`. See `public/assets/README.md` for the full list, where each is used, and recommended dimensions.
+- Config-driven, one-line swap: everything above is referenced only through `src/config/site.ts`, never hard-coded in a component.
 
 ## Facts (do not contradict; no invented prices)
 - Location: Purbachal; 12 min from Purbachal RAJUK New Town; beside 180-ft 6-lane highway; near industrial/economic zones; 44% green & utility space.
+- Drive times (from the client's poster): Kanchan Bridge 10 min, RAJUK New Town 12 min, International Trade Fair (ICCB) 15 min, Kuril Flyover 25 min, Hazrat Shahjalal Airport 30 min.
 - Ownership: registration + namjari (mutation) on full payment. Flexible installments. Prices NOT published — route to contact/visit.
-- Contacts: +8801335156555, +8801335156560; info@aanginacity.com; www.aanginacity.com. Marketing office: Nikunja 01, Dhaka. Tagline: "Live Elevated. Live Aangina." / "From Land to Lifestyle".
+- Contacts: +8801335156555, +8801335156560; info@aanginacity.com; www.aanginacity.com. Corporate office: House 24, Road 9/B, Nikunja 1, Dhaka 1229. Tagline: "Live Elevated. Live Aangina." / "From Land to Lifestyle".
+- Socials (confirmed, only these two): Facebook `facebook.com/p/AAngina-City-Purbachal-61579401410735`, Instagram `instagram.com/aanginacity`.
 
 ## Sections (top→bottom)
 Navbar · Hero(#home) · Stats · Why Choose Us(#why) · Why Purbachal, Why Now · Project Details(#project: location, amenities, master plan) · Virtual Tour · How to Own Your Plot · Company(#company) · FAQ · Booking/CTA(#contact) · Contact+map · Footer.
@@ -43,7 +48,10 @@ Metadata API in layout/page (title, description, OG, Twitter, themeColor #14532D
 Static export → connect GitHub repo in Cloudflare Pages. Preset **Next.js (Static HTML Export)**, build `npx next build`, output dir **`out`**, root `web`, `NODE_VERSION=20`. Add domain aanginacity.com after first deploy. See `DEPLOY.md`.
 
 ## Workflow
-Ask before assuming missing content/assets. Commit after each working milestone. Footer credit: "Website by NexAura Agency".
+Ask before assuming missing content/assets. Commit after each working milestone. Footer credit: "Powered by BrandDebug" → https://branddebug.com/ (opens in a new tab), from `siteConfig.credit`.
+
+## Buttons
+One system, defined once in `src/components/ui/Button.tsx`: **Primary** (solid deep-green fill, white text) for the main conversion action; **Secondary** (green outline, dark-green text, soft green hover fill, never white-on-white) for every other action (Call, WhatsApp, Get the Master Plan). Do not add per-usage color overrides on `<Button>`.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

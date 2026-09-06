@@ -4,6 +4,7 @@ import { Phone, Mail, Globe, Clock, MapPin } from "lucide-react";
 import { useLanguage } from "@/lib/language-context";
 import { siteConfig } from "@/config/site";
 import { FacebookIcon } from "@/components/ui/FacebookIcon";
+import { InstagramIcon } from "@/components/ui/InstagramIcon";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
@@ -45,8 +46,8 @@ export function ContactMap() {
 
         <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-5 lg:gap-10">
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:col-span-3">
-            <InfoCard icon={MapPin} label={c.marketingOfficeLabel}>
-              {c.marketingOffice}
+            <InfoCard icon={MapPin} label={c.corporateOfficeLabel}>
+              {c.corporateOffice}
             </InfoCard>
             <InfoCard icon={MapPin} label={c.siteOfficeLabel} delay={0.05}>
               {c.siteOffice}
@@ -77,7 +78,7 @@ export function ContactMap() {
               {c.hours}
             </InfoCard>
 
-            <Reveal delay={0.3} className="sm:col-span-2">
+            <Reveal delay={0.3} className="flex items-center gap-6 sm:col-span-2">
               <a
                 href={siteConfig.social.facebook}
                 target="_blank"
@@ -88,13 +89,22 @@ export function ContactMap() {
                 <FacebookIcon size={20} />
                 {c.facebookLabel}
               </a>
+              <a
+                href={siteConfig.social.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={c.instagramLabel}
+                className="inline-flex items-center gap-2 text-sm font-semibold text-brand-900 hover:text-brand-700"
+              >
+                <InstagramIcon size={20} />
+                {c.instagramLabel}
+              </a>
             </Reveal>
           </div>
 
           <Reveal delay={0.1} variantType="slide-right" className="lg:col-span-2">
             <div className="relative flex h-full min-h-[280px] items-center justify-center overflow-hidden rounded-3xl border border-brand-900/10 bg-cream text-center">
-              <div className="bg-leaf-pattern absolute inset-0 opacity-[0.08]" aria-hidden="true" />
-              <div className="relative p-8">
+              <div className="p-8">
                 <span className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-white shadow-card">
                   <MapPin size={26} className="text-brand-600" />
                 </span>

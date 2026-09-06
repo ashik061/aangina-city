@@ -62,7 +62,7 @@ export function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section className="bg-bg-soft py-24 sm:py-28">
+    <section className="bg-bg-soft py-24 sm:py-32">
       <Container className="max-w-4xl">
         <SectionHeading eyebrow={t.faq.eyebrow} title={t.faq.title} />
 

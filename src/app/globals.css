@@ -69,14 +69,6 @@ section[id] {
   color: var(--color-brand-900);
 }
 
-/* Subtle repeating leaf motif, used at low opacity as a texture layer on a
-   couple of bands (hero, virtual tour). Pure CSS, no image asset needed. */
-.bg-leaf-pattern {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath d='M60 20c16 10 24 26 18 44-6 18-24 28-42 22 4-20 6-40 24-66Z' fill='none' stroke='white' stroke-width='1.2'/%3E%3C/svg%3E");
-  background-repeat: repeat;
-  background-size: 120px 120px;
-}
-
 /* Small underline accent placed beneath section headings. */
 .heading-accent::after {
   content: "";
@@ -96,30 +88,6 @@ section[id] {
   html {
     scroll-behavior: auto;
   }
-}
-
-/* Asymmetric bento grid for the Why Us section: named areas on desktop,
-   a plain single-column stack (DOM order) below that. */
-.why-bento {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.25rem;
-}
-@media (min-width: 1024px) {
-  .why-bento {
-    grid-template-columns: repeat(4, 1fr);
-    grid-template-areas:
-      "safe safe connectivity investment"
-      "safe safe green investment"
-      "ownership ownership trusted trusted";
-    grid-auto-rows: minmax(150px, auto);
-  }
-  .why-bento > [data-area="safe"] { grid-area: safe; }
-  .why-bento > [data-area="connectivity"] { grid-area: connectivity; }
-  .why-bento > [data-area="investment"] { grid-area: investment; }
-  .why-bento > [data-area="green"] { grid-area: green; }
-  .why-bento > [data-area="ownership"] { grid-area: ownership; }
-  .why-bento > [data-area="trusted"] { grid-area: trusted; }
 }
 
 /* Amenities grid: a light offset on alternating tiles for a masonry feel. */

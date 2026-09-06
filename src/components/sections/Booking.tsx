@@ -64,7 +64,9 @@ export function Booking() {
       <Container>
         <div className="mx-auto -mt-16 max-w-2xl sm:-mt-24">
           <Reveal>
-            <p className="mb-6 text-center text-base text-muted sm:text-lg">{t.booking.sub}</p>
+            <p className="mb-10 text-center text-base text-muted sm:mb-12 sm:text-lg">
+              {t.booking.sub}
+            </p>
 
             <form
               onSubmit={handleSubmit}
@@ -175,12 +177,12 @@ export function Booking() {
                   href={`https://wa.me/${siteConfig.whatsapp}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  variant="whatsapp"
+                  variant="secondary"
                 >
                   <MessageCircle size={18} />
                   {t.booking.whatsappButton}
                 </Button>
-                <Button as="button" variant="ghost" onClick={requestMasterPlanOnWhatsApp}>
+                <Button as="button" variant="secondary" onClick={requestMasterPlanOnWhatsApp}>
                   {t.booking.requestPlanButton}
                 </Button>
               </div>

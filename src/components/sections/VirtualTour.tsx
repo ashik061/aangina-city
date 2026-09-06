@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { Play } from "lucide-react";
 import { motion } from "framer-motion";
 import { useLanguage } from "@/lib/language-context";
@@ -18,12 +19,8 @@ export function VirtualTour() {
   const [open, setOpen] = useState(false);
 
   return (
-    <section className="relative overflow-hidden bg-brand-900 py-20 sm:py-24">
-      <div
-        className="bg-leaf-pattern pointer-events-none absolute inset-0 opacity-[0.06]"
-        aria-hidden="true"
-      />
-      <Container className="relative">
+    <section className="bg-brand-900 py-24 sm:py-32">
+      <Container>
         <Reveal className="text-center">
           <span className="mb-3 inline-block text-xs font-semibold uppercase tracking-widest text-lime-400 sm:text-sm">
             {t.project.eyebrow}
@@ -41,8 +38,17 @@ export function VirtualTour() {
             type="button"
             onClick={() => setOpen(true)}
             aria-label={virtualTour.playLabel}
-            className="group relative mx-auto mt-10 flex aspect-video max-w-4xl items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-brand-800 to-brand-900 shadow-card-hover ring-1 ring-white/10"
+            className="group relative mx-auto mt-10 flex aspect-video max-w-4xl items-center justify-center overflow-hidden rounded-2xl shadow-card-hover ring-1 ring-white/10"
           >
+            <Image
+              src={siteConfig.tour.poster}
+              alt=""
+              fill
+              sizes="(min-width: 1024px) 60vw, 90vw"
+              className="object-cover"
+              aria-hidden="true"
+            />
+            <div className="absolute inset-0 bg-brand-900/35" />
             <motion.span
               animate={{ scale: [1, 1.15, 1], opacity: [0.5, 0.15, 0.5] }}
               transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
