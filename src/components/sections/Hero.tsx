@@ -23,12 +23,12 @@ export function Hero() {
         className="object-cover"
         aria-hidden="true"
       />
-      {/* Scrim: a clear deep-green effect, stronger on the right, plus a
-          matching green (not neutral black) top-to-bottom fade so the
-          transparent navbar and the centered text both read clearly
-          against the sky without a washed-out or off-brand look. */}
-      <div className="absolute inset-0 bg-gradient-to-r from-brand-900/55 to-brand-900/90" />
-      <div className="absolute inset-0 bg-gradient-to-b from-brand-900/45 via-transparent to-brand-900/35" />
+      {/* Scrim: a soft green glow confined to the top-right corner only, so
+          the left side of the photo stays untouched and blends naturally.
+          A short, neutral fade behind just the navbar row keeps the logo
+          and nav links readable without darkening the rest of the image. */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_65%_65%_at_top_right,_rgba(20,83,45,0.5)_0%,_rgba(20,83,45,0)_70%)]" />
+      <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/35 to-transparent" />
 
       <Container className="relative z-10 py-28 text-center sm:py-32">
         <motion.div
@@ -48,6 +48,7 @@ export function Hero() {
             className={`font-heading font-bold leading-[1.15] tracking-tight text-white ${
               t.lang === "en" ? "text-3xl sm:text-4xl lg:text-[3.2rem]" : "text-4xl sm:text-5xl lg:text-[3.4rem]"
             }`}
+            style={{ textShadow: "0 2px 12px rgba(0, 0, 0, 0.4)" }}
           >
             {t.hero.h1}
           </h1>
@@ -60,10 +61,19 @@ export function Hero() {
           </p>
 
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Button as="a" href="#contact" variant="primary">
+            {/* Equal min-width on both so "Get the Master Plan" (longer
+                text, outline style) and "Book a Site Visit" (shorter,
+                filled) read as the same size instead of the outline one
+                looking smaller/lighter next to the solid one. */}
+            <Button as="a" href="#contact" variant="primary" className="min-w-56">
               {t.hero.ctaPrimary}
             </Button>
-            <Button as="button" variant="secondaryOnDark" onClick={requestMasterPlanOnWhatsApp}>
+            <Button
+              as="button"
+              variant="secondaryOnDark"
+              onClick={requestMasterPlanOnWhatsApp}
+              className="min-w-56"
+            >
               {t.hero.ctaSecondary}
             </Button>
           </div>
