@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { useLanguage } from "@/lib/language-context";
@@ -16,6 +16,16 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [active, setActive] = useState<SectionId>("home");
+  // A link tapped inside the mobile menu closes the panel (an animated
+  // height collapse) and needs to jump to a section at the same time. Doing
+  // the browser's default hash-jump immediately, while the panel is still
+  // collapsing, shifts the whole page mid-scroll: Chromium ends up
+  // cancelling the scroll entirely (WebKit happens to tolerate it, which is
+  // why this only showed up on some phones). Instead we suppress the
+  // default jump, remember the target, and scroll to it manually once the
+  // exit animation has actually finished (AnimatePresence's onExitComplete)
+  // so the layout has already settled.
+  const pendingScrollId = useRef<SectionId | null>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -55,6 +65,20 @@ export function Navbar() {
       document.body.style.overflow = "";
     };
   }, [menuOpen]);
+
+  function handleMobileNavClick(e: MouseEvent<HTMLAnchorElement>, id: SectionId) {
+    e.preventDefault();
+    pendingScrollId.current = id;
+    setMenuOpen(false);
+  }
+
+  function handleMenuExitComplete() {
+    const id = pendingScrollId.current;
+    pendingScrollId.current = null;
+    if (id) {
+      document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
 
   const links: { id: SectionId; label: string }[] = [
     { id: "home", label: t.nav.home },
@@ -154,7 +178,7 @@ export function Navbar() {
         </div>
       </nav>
 
-      <AnimatePresence>
+      <AnimatePresence onExitComplete={handleMenuExitComplete}>
         {menuOpen && (
           <motion.div
             initial={{ opacity: 0, height: 0 }}
@@ -168,7 +192,7 @@ export function Navbar() {
                 <a
                   key={link.id}
                   href={`#${link.id}`}
-                  onClick={() => setMenuOpen(false)}
+                  onClick={(e) => handleMobileNavClick(e, link.id)}
                   className={`rounded-lg px-3 py-3 text-base font-semibold hover:bg-cream ${
                     active === link.id ? "text-brand-700" : "text-ink"
                   }`}
@@ -180,7 +204,7 @@ export function Navbar() {
                 as="a"
                 href="#contact"
                 variant="primary"
-                onClick={() => setMenuOpen(false)}
+                onClick={(e) => handleMobileNavClick(e, "contact")}
                 className="mt-3 justify-center"
               >
                 {t.nav.bookVisit}
