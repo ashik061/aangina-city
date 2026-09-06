@@ -31,7 +31,8 @@ export const siteConfig = {
   },
 
   masterPlanImage: "/assets/master-plan.jpg",
-  companyImage: "/assets/company.jpg",
+  // Two stacked photos in the Company section (site/team photography).
+  companyImages: ["/assets/company.jpg", "/assets/company-2.jpg"],
 
   gallery: [
     {

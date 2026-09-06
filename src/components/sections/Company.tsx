@@ -23,25 +23,38 @@ export function Company() {
       <Container>
         <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-2 lg:gap-20">
           <Reveal variantType="slide-left">
-            <div className="relative aspect-4/3 overflow-hidden rounded-3xl shadow-card-hover">
-              <Image
-                src={siteConfig.companyImage}
-                alt={t.company.imageAlt}
-                fill
-                sizes="(min-width: 1024px) 45vw, 90vw"
-                className="object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-brand-900/50 via-transparent to-transparent" />
-              <div className="absolute bottom-5 left-5 flex items-center gap-2 rounded-full bg-white/95 py-1.5 pl-1.5 pr-4 text-xs font-semibold text-brand-900 shadow-card sm:text-sm">
+            {/* Two stacked photos rather than one, so the developer reads as
+                more than a single stock shot. */}
+            <div className="flex flex-col gap-5">
+              <div className="relative aspect-4/3 overflow-hidden rounded-3xl shadow-card-hover">
                 <Image
-                  src={siteConfig.isoBadge}
-                  alt=""
-                  width={32}
-                  height={32}
-                  className="h-8 w-8 shrink-0"
-                  aria-hidden="true"
+                  src={siteConfig.companyImages[0]}
+                  alt={t.company.imageAlt}
+                  fill
+                  sizes="(min-width: 1024px) 45vw, 90vw"
+                  className="object-cover"
                 />
-                {t.company.isoLabel}
+                <div className="absolute inset-0 bg-gradient-to-t from-brand-900/50 via-transparent to-transparent" />
+                <div className="absolute bottom-5 left-5 flex items-center gap-2 rounded-full bg-white/95 py-1.5 pl-1.5 pr-4 text-xs font-semibold text-brand-900 shadow-card sm:text-sm">
+                  <Image
+                    src={siteConfig.isoBadge}
+                    alt=""
+                    width={32}
+                    height={32}
+                    className="h-8 w-8 shrink-0"
+                    aria-hidden="true"
+                  />
+                  {t.company.isoLabel}
+                </div>
+              </div>
+              <div className="relative aspect-4/3 overflow-hidden rounded-3xl shadow-card">
+                <Image
+                  src={siteConfig.companyImages[1]}
+                  alt={t.company.imageAlt2}
+                  fill
+                  sizes="(min-width: 1024px) 45vw, 90vw"
+                  className="object-cover"
+                />
               </div>
             </div>
           </Reveal>

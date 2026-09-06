@@ -23,17 +23,17 @@ export function Hero() {
         className="object-cover"
         aria-hidden="true"
       />
-      {/* Scrim: darker on the left where the text sits, and a soft top fade
-          so the transparent navbar stays readable over the sky. */}
-      <div className="absolute inset-0 bg-gradient-to-r from-brand-900/85 via-brand-900/55 to-brand-900/15" />
+      {/* Scrim: the deep-green effect sits on the right this time, and a
+          soft top fade keeps the transparent navbar readable over the sky. */}
+      <div className="absolute inset-0 bg-gradient-to-r from-brand-900/40 to-brand-900/85" />
       <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-black/25" />
 
-      <Container className="relative z-10 py-28 sm:py-32">
+      <Container className="relative z-10 py-28 text-center sm:py-32">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: "easeOut" }}
-          className="max-w-xl"
+          className="mx-auto max-w-2xl"
         >
           <span className="mb-5 inline-block rounded-full border border-lime-400/40 bg-white/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-lime-400 backdrop-blur-sm sm:text-sm">
             {t.hero.eyebrow}
@@ -43,11 +43,11 @@ export function Hero() {
             {t.hero.h1}
           </h1>
 
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">
+          <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">
             {t.hero.subheadline}
           </p>
 
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Button as="a" href="#contact" variant="primary">
               {t.hero.ctaPrimary}
             </Button>

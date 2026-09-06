@@ -203,6 +203,7 @@ export const content = {
       title: "The People Behind Aangina City",
       body: "Aangina City Purbachal is built by Salsabil Assets Limited, an ISO 9001:2015 certified real estate company. We believe land should come with trust, not just a receipt. That is why our project is planned to standard, our papers are kept clean, and our team stays with you from your first visit to the day your name is on the deed. From land to lifestyle, our promise is a safe, modern and dependable home for your family.",
       imageAlt: "Aangina City Purbachal site office and land under development",
+      imageAlt2: "Aangina City Purbachal team on site",
       isoLabel: "ISO 9001:2015 Certified",
       trustPoints: [
         {
@@ -504,6 +505,7 @@ export const content = {
       title: "আঙিনা সিটির পেছনের মানুষগুলো",
       body: "আঙিনা সিটি পূর্বাচল গড়ে তুলছে সালসাবিল অ্যাসেটস লিমিটেড, একটি আইএসও ৯০০১:২০১৫ সার্টিফাইড রিয়েল এস্টেট প্রতিষ্ঠান। আমরা মনে করি, জমির সাথে থাকা উচিত আস্থা, শুধু একটি রসিদ নয়। তাই আমাদের প্রকল্প পরিকল্পিত হয় মানসম্মতভাবে, কাগজপত্র থাকে সবসময় পরিষ্কার, আর আমাদের টিম আপনার পাশে থাকে প্রথম ভিজিট থেকে শুরু করে দলিলে নাম ওঠার দিন পর্যন্ত। জমি থেকে জীবনধারা, আপনার পরিবারের জন্য নিরাপদ, আধুনিক আর নির্ভরযোগ্য একটি ঠিকানা গড়ে তোলাই আমাদের অঙ্গীকার।",
       imageAlt: "আঙিনা সিটি পূর্বাচলের সাইট অফিস ও চলমান উন্নয়ন কাজ",
+      imageAlt2: "আঙিনা সিটি পূর্বাচলের সাইটে কর্মরত টিম",
       isoLabel: "আইএসও ৯০০১:২০১৫ সার্টিফাইড",
       trustPoints: [
         {

@@ -85,7 +85,7 @@ export function Footer() {
             </ul>
           </div>
 
-          <div>
+          <div className="sm:col-span-2 lg:col-span-1">
             <h3 className="text-sm font-semibold uppercase tracking-wide text-lime-400">
               {t.contact.facebookLabel} & {t.contact.instagramLabel}
             </h3>

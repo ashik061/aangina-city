@@ -30,7 +30,8 @@ filename and dimensions (or close to them) to replace one.
 | Filename | Used for | Recommended size |
 |---|---|---|
 | `master-plan.jpg` | Master Plan & Plots section | 1600 x 1200 (4:3) |
-| `company.jpg` | Company section photo | 1600 x 1200 (4:3) |
+| `company.jpg` | Company section, top photo of two stacked | 1600 x 1200 (4:3) |
+| `company-2.jpg` | Company section, bottom photo of two stacked | 1600 x 1200 (4:3) |
 | `tour-poster.jpg` | Fallback poster shown only if the tour video can't autoplay | 1600 x 900 (16:9) |
 | `iso-9001.png` | ISO 9001:2015 certification badge (Company section) | 480 x 480, transparent background |
 | `gallery-1.jpg`, `gallery-2.jpg`, `gallery-3.jpg` | Spare gallery slots (not currently wired; the live Gallery uses the real photos in `gallery/` above) | 1200 x 1200 (square) |
