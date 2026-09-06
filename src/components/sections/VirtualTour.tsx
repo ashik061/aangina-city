@@ -29,9 +29,9 @@ export function VirtualTour() {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <div className="mx-auto mt-10 max-w-4xl overflow-hidden rounded-2xl shadow-card-hover ring-1 ring-white/10">
+          <div className="relative mx-auto mt-10 aspect-video max-w-4xl overflow-hidden rounded-2xl shadow-card-hover ring-1 ring-white/10">
             <video
-              className="aspect-video h-full w-full object-cover"
+              className="h-full w-full object-cover"
               autoPlay
               muted
               loop
