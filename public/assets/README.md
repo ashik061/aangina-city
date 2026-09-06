@@ -12,7 +12,8 @@ and the site picks it up automatically. Nothing else needs to change.
 | `logo-horizontal-white.png` | Footer logo | White, transparent background. For the deep-green footer. |
 | `icon-square.png` | Favicon / apple touch icon | Square mark. |
 | `apple-touch-icon.png` | iOS home screen icon | Same square mark. |
-| `hero-reel.mp4` | Hero video | Plays inline, right side of the hero, autoplay muted. |
+| `hero-bg.jpg` | Hero section background photo | Real photo of the site's own highway, with the client's billboards visible. |
+| `hero-reel.mp4` | "Why Purbachal, Why Now" video | A vertical 9:16 reel (720x1280), framed at its real aspect ratio, autoplay muted. |
 | `tour.mp4` | Virtual Tour video | Plays inline in the Virtual Tour section, autoplay muted with controls. |
 | `og-image.jpg` | Social share preview (Facebook/WhatsApp/Twitter link previews) | 1600 x 628 recommended. |
 | `gallery/gallery-lifestyle.jpg` | Gallery | Real project photography. |

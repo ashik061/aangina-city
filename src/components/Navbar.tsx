@@ -64,20 +64,28 @@ export function Navbar() {
     { id: "contact", label: t.nav.contact },
   ];
 
+  // Solid (white) once scrolled past the hero, or whenever the mobile menu
+  // is open. Transparent at first landing, over the hero background image.
+  const solid = scrolled || menuOpen;
+
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 bg-white transition-shadow duration-300 ${
-        scrolled ? "shadow-sm" : ""
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
+        solid ? "bg-white shadow-sm" : "bg-transparent"
       }`}
     >
       <ScrollProgress />
       <nav
         className={`mx-auto flex max-w-7xl items-center justify-between px-5 transition-[height] duration-300 sm:px-8 ${
-          scrolled ? "h-16" : "h-20"
+          solid ? "h-16" : "h-20"
         }`}
       >
         <a href="#home" aria-label={t.footer.logoAlt} className="flex items-center">
-          <Logo alt={t.footer.logoAlt} className="h-10 transition-all duration-300 sm:h-12" />
+          <Logo
+            alt={t.footer.logoAlt}
+            tone={solid ? "dark" : "light"}
+            className="h-10 transition-all duration-300 sm:h-12"
+          />
         </a>
 
         <div className="hidden items-center gap-8 lg:flex">
@@ -85,13 +93,17 @@ export function Navbar() {
             <a
               key={link.id}
               href={`#${link.id}`}
-              className="relative text-sm font-semibold text-ink transition-colors hover:text-brand-600"
+              className={`relative text-sm font-semibold transition-colors hover:text-brand-600 ${
+                solid ? "text-ink" : "text-white drop-shadow-sm"
+              }`}
             >
               {link.label}
               {active === link.id && (
                 <motion.span
                   layoutId="nav-active"
-                  className="absolute -bottom-1.5 left-0 right-0 h-0.5 rounded-full bg-brand-600"
+                  className={`absolute -bottom-1.5 left-0 right-0 h-0.5 rounded-full ${
+                    solid ? "bg-brand-600" : "bg-lime-400"
+                  }`}
                   transition={{ type: "spring", stiffness: 380, damping: 30 }}
                 />
               )}
@@ -104,7 +116,11 @@ export function Navbar() {
             type="button"
             onClick={toggleLang}
             aria-label="Toggle language"
-            className="rounded-lg border border-brand-900/20 px-3 py-1.5 text-sm font-semibold text-brand-900 transition-colors hover:bg-brand-900/5"
+            className={`rounded-lg border px-3 py-1.5 text-sm font-semibold transition-colors ${
+              solid
+                ? "border-brand-900/20 text-brand-900 hover:bg-brand-900/5"
+                : "border-white/40 text-white hover:bg-white/10"
+            }`}
           >
             {t.nav.languageToggle}
           </button>
@@ -118,7 +134,9 @@ export function Navbar() {
             type="button"
             onClick={toggleLang}
             aria-label="Toggle language"
-            className="rounded-lg border border-brand-900/20 px-2.5 py-1 text-xs font-semibold text-brand-900"
+            className={`rounded-lg border px-2.5 py-1 text-xs font-semibold ${
+              solid ? "border-brand-900/20 text-brand-900" : "border-white/40 text-white"
+            }`}
           >
             {t.nav.languageToggle}
           </button>
@@ -127,7 +145,9 @@ export function Navbar() {
             onClick={() => setMenuOpen((v) => !v)}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
-            className="flex h-10 w-10 items-center justify-center rounded-lg text-ink"
+            className={`flex h-10 w-10 items-center justify-center rounded-lg ${
+              solid ? "text-ink" : "text-white"
+            }`}
           >
             {menuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>

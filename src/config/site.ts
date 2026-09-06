@@ -17,6 +17,12 @@ export const siteConfig = {
   ogImage: "/assets/og-image.jpg",
 
   hero: {
+    // Real photo of the site's own 180-ft highway (the client's roadside
+    // billboards are visible in it), used as the hero section background.
+    bg: "/assets/hero-bg.jpg",
+    // The reel now plays in the "Why Purbachal, Why Now" section, not the
+    // hero itself, since it's a 9:16 vertical video and didn't sit well
+    // next to the hero's wide background photo.
     video: "/assets/hero-reel.mp4",
   },
   tour: {

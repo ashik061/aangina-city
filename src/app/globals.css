@@ -69,6 +69,16 @@ section[id] {
   color: var(--color-brand-900);
 }
 
+/* Letter-spacing (tracking-wide/tracking-widest, used on eyebrow labels)
+   breaks OpenType shaping for complex scripts like Bengali: it can push a
+   character's joining strokes apart from its neighbours, making thin
+   glyphs such as "১" render as invisible or malformed. Reset it whenever
+   Bangla is active, site-wide, rather than patching each usage. */
+:root[data-lang="bn"] .tracking-wide,
+:root[data-lang="bn"] .tracking-widest {
+  letter-spacing: normal;
+}
+
 /* Small underline accent placed beneath section headings. */
 .heading-accent::after {
   content: "";

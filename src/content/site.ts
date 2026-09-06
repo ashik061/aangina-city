@@ -25,20 +25,13 @@ export const content = {
     },
     hero: {
       eyebrow: "ISO 9001:2015 Certified Developer, Purbachal, Dhaka",
-      h1: "Your Dream Land, a Future Secured",
+      h1: "A Dream Plot, A Secured Future",
       subheadline:
         "Build tomorrow's address on a foundation of trust. A modern, fully planned community just 12 minutes from Purbachal RAJUK New Town, right beside the 180-ft 6-lane highway.",
-      trustChips: [
-        "12 min from RAJUK New Town",
-        "Beside the 180-ft highway",
-        "44% green & open space",
-      ],
       ctaPrimary: "Book a Site Visit",
       ctaSecondary: "Get the Master Plan",
       scrollCue: "Explore the project",
       videoAlt: "Aangina City Purbachal project showcase reel",
-      muteLabel: "Mute video",
-      unmuteLabel: "Unmute video",
     },
     stats: [
       { value: "12 min", label: "to RAJUK New Town" },
@@ -337,17 +330,10 @@ export const content = {
       h1: "স্বপ্নের জমি, নিরাপদ ভবিষ্যৎ",
       subheadline:
         "বিশ্বাসের ভিত্তিতে গড়ে তুলুন আপনার আগামী দিনের ঠিকানা। পূর্বাচল রাজউক নিউ টাউন থেকে মাত্র ১২ মিনিট, আর ১৮০ ফুট ৬ লেন হাইওয়ের ঠিক পাশেই এক আধুনিক, পরিকল্পিত আবাসন।",
-      trustChips: [
-        "রাজউক নিউ টাউন থেকে ১২ মিনিট",
-        "১৮০ ফুট হাইওয়ের পাশে",
-        "৪৪% সবুজ ও উন্মুক্ত পরিসর",
-      ],
       ctaPrimary: "সাইট ভিজিট বুক করুন",
       ctaSecondary: "মাস্টার প্ল্যান নিন",
       scrollCue: "প্রকল্পটি ঘুরে দেখুন",
       videoAlt: "আঙিনা সিটি পূর্বাচল প্রকল্পের ঝলক",
-      muteLabel: "ভিডিওর শব্দ বন্ধ করুন",
-      unmuteLabel: "ভিডিওর শব্দ চালু করুন",
     },
     stats: [
       { value: "১২ মিনিট", label: "রাজউক নিউ টাউন থেকে" },

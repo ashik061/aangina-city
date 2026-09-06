@@ -27,8 +27,9 @@ A premium, conversion-focused **single-page landing site** for **Aangina City Pu
 - Fonts: Poppins (EN headings), Inter (EN body), Hind Siliguri / Anek Bangla (Bangla). Spacious, premium. No shadcn-purple, no generic gradients, no emoji icons.
 
 ## Assets
-- Real client assets: `public/assets/logo-horizontal.png` (dark, navbar) + `logo-horizontal-white.png` (white, footer) + `icon-square.png`/`apple-touch-icon.png` (favicon), `hero-reel.mp4` (hero video), `tour.mp4` (Virtual Tour), `og-image.jpg`, and the four real photos in `public/assets/gallery/`.
-- Placeholder assets (swap in real photography later, same filename): `hero-poster.jpg`, `master-plan.jpg`, `company.jpg`, `tour-poster.jpg`, `iso-9001.png`. See `public/assets/README.md` for the full list, where each is used, and recommended dimensions.
+- Real client assets: `public/assets/logo-horizontal.png` (dark, navbar) + `logo-horizontal-white.png` (white, footer) + `icon-square.png`/`apple-touch-icon.png` (favicon), `hero-bg.jpg` (hero section background photo, the site's own highway), `hero-reel.mp4` (a vertical 9:16 reel, plays in "Why Purbachal, Why Now"), `tour.mp4` (Virtual Tour), `og-image.jpg`, and the four real photos in `public/assets/gallery/`.
+- Placeholder assets (swap in real photography later, same filename): `master-plan.jpg`, `company.jpg`, `tour-poster.jpg`, `iso-9001.png`. See `public/assets/README.md` for the full list, where each is used, and recommended dimensions.
+- Video frames must always match the source video's real aspect ratio (check with `ffprobe`), never a default 16:9 box — cropping/letterboxing a mismatched video is a bug, not a style choice.
 - Config-driven, one-line swap: everything above is referenced only through `src/config/site.ts`, never hard-coded in a component.
 
 ## Facts (do not contradict; no invented prices)
@@ -51,7 +52,13 @@ Static export → connect GitHub repo in Cloudflare Pages. Preset **Next.js (Sta
 Ask before assuming missing content/assets. Commit after each working milestone. Footer credit: "Powered by BrandDebug" → https://branddebug.com/ (opens in a new tab), from `siteConfig.credit`.
 
 ## Buttons
-One system, defined once in `src/components/ui/Button.tsx`: **Primary** (solid deep-green fill, white text) for the main conversion action; **Secondary** (green outline, dark-green text, soft green hover fill, never white-on-white) for every other action (Call, WhatsApp, Get the Master Plan). Do not add per-usage color overrides on `<Button>`.
+One system, defined once in `src/components/ui/Button.tsx`: **Primary** (solid deep-green fill, white text) for the main conversion action; **Secondary** (green outline, dark-green text, soft green hover fill, never white-on-white) for every other action (Call, WhatsApp, Get the Master Plan); **secondaryOnDark** is the one deliberate exception, the same outline treatment recolored for white text over a dark background (currently only the hero). **Never add a per-usage `className` color override on `<Button>`** — two Tailwind utility classes targeting the same property (e.g. a variant's `border-brand-900` plus an override's `border-white`) don't reliably resolve by className order, only by whichever the compiled stylesheet happens to emit last, which is exactly how the original white-on-white bug happened. If an existing variant doesn't fit, add a new named variant to the `variants` record instead.
+
+## Hero & Navbar
+Hero has a real background photo (`hero-bg.jpg`, the site's own highway) with a scrim, left-aligned white text, no video and no phone mockup. Navbar is **transparent over the hero, solid white once scrolled** (`Navbar.tsx`'s `solid` state) — the `Logo` component's `tone` prop must track that (`light` transparent / `dark` solid) since the horizontal logo is dark-on-transparent artwork with no built-in contrast of its own.
+
+## Known gotcha: Bangla + letter-spacing
+Tailwind's `tracking-wide`/`tracking-widest` (used on eyebrow labels) breaks OpenType shaping for Bengali, a complex script — it can make a thin glyph like "১" render invisibly. Fixed once, globally, in `globals.css` (`:root[data-lang="bn"] .tracking-wide, ... .tracking-widest { letter-spacing: normal }`). Don't add tracking utilities back onto Bangla text without accounting for this.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

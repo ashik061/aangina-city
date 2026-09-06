@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef } from "react";
-import Image from "next/image";
 import { MapPinned, LineChart, ShieldCheck } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { motion, useScroll, useTransform } from "framer-motion";
@@ -21,8 +20,6 @@ export function WhyPurbachalNow() {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], ["-6%", "6%"]);
-
-  const image = siteConfig.gallery[2] ?? siteConfig.gallery[0];
 
   return (
     <section className="bg-brand-900 py-24 sm:py-32">
@@ -61,17 +58,22 @@ export function WhyPurbachalNow() {
             </div>
           </div>
 
-          <div ref={ref} className="relative lg:col-span-2">
+          <div ref={ref} className="relative mx-auto w-full max-w-[320px] lg:col-span-2 lg:max-w-none">
             <Reveal delay={0.15}>
-              <div className="relative aspect-4/5 overflow-hidden rounded-3xl shadow-card-hover ring-1 ring-white/10">
+              {/* Real 9:16 vertical reel, framed at its exact aspect ratio
+                  (no cropping) instead of the 4:5 photo slot this used to be. */}
+              <div className="relative aspect-9/16 overflow-hidden rounded-3xl shadow-card-hover ring-1 ring-white/10">
                 <motion.div style={{ y }} className="absolute inset-0 -mt-8 -mb-8">
-                  <Image
-                    src={image.src}
-                    alt={image.alt}
-                    fill
-                    sizes="(min-width: 1024px) 32vw, 90vw"
-                    className="object-cover"
-                  />
+                  <video
+                    className="h-full w-full object-cover"
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    aria-label={t.hero.videoAlt}
+                  >
+                    <source src={siteConfig.hero.video} type="video/mp4" />
+                  </video>
                 </motion.div>
                 <div className="absolute inset-0 bg-gradient-to-t from-brand-900/70 via-transparent to-transparent" />
               </div>
